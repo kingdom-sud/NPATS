@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    NPATS - National Passport Application Tracking System
+    Processing Queue Interface
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="NPATS Processing - Manage application processing queue" />
+  <title>Processing · NPATS</title>
+
+  <!-- External styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/futuristic.css" />
+  <link rel="stylesheet" href="css/glassmorphism.css" />
+
+  <!-- Preconnects for future font/icon CDNs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body class="app" id="top">
+  <!-- Background: animated gradient + glow layers -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__gradient"></div>
+    <div class="bg__grid"></div>
+    <div class="bg__glow bg__glow--a"></div>
+    <div class="bg__glow bg__glow--b"></div>
+    <div class="bg__noise"></div>
+  </div>
+
+  <!-- Skip link (accessibility) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =========================
+       HEADER / NAVBAR
+       ========================= -->
+  <header class="header header--sticky" id="header">
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav__container">
+        <!-- Brand -->
+        <a class="brand" href="index.html" aria-label="NPATS Home">
+          <span class="brand__mark" aria-hidden="true">
+            <span class="brand__orb"></span>
+            <span class="brand__pulse"></span>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">NPATS</span>
+            <span class="brand__tag">National Passport Application Tracking System</span>
+          </span>
+        </a>
+
+        <!-- Desktop links -->
+        <div class="nav__links" id="navLinks" role="navigation" aria-label="Site">
+          <a class="nav__link" href="index.html">Home</a>
+          <a class="nav__link" href="dashboard.html">Dashboard</a>
+          <a class="nav__link" href="application.html">Apply</a>
+          <a class="nav__link" href="tracking.html">Track Application</a>
+          <a class="nav__link" href="processing.html">Processing</a>
+          <a class="nav__link" href="release.html">Release</a>
+          <a class="nav__link" href="users.html">Users</a>
+        </div>
+
+        <!-- Actions -->
+        <div class="nav__actions">
+          <button class="btn btn--ghost btn--icon" type="button" id="themeToggle" aria-label="Toggle theme" aria-pressed="false">
+            <span class="icon" aria-hidden="true"></span>
+          </button>
+
+          <!-- Language selector -->
+          <label class="sr-only" for="langSelect">Language</label>
+          <select class="select select--nav" id="langSelect" aria-label="Select language">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+          </select>
+
+          <!-- Auth buttons -->
+          <a class="btn btn--primary" href="login.php" id="loginBtn" aria-label="Sign in to live portal">Sign in</a>
+          <a class="btn btn--primary" href="#logout" id="logoutBtn" aria-label="Logout" hidden>Logout</a>
+
+          <!-- Mobile menu toggle -->
+          <button
+            class="btn btn--ghost btn--icon nav__toggle"
+            type="button"
+            id="navToggle"
+            aria-label="Open menu"
+            aria-controls="mobileMenu"
+            aria-expanded="false"
+          >
+            <span class="icon" aria-hidden="true">=</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu panel -->
+      <div class="nav__mobile" id="mobileMenu" aria-label="Mobile navigation" hidden>
+        <div class="nav__mobileInner glass">
+          <a class="nav__mobileLink" href="index.html">Home</a>
+          <a class="nav__mobileLink" href="dashboard.html">Dashboard</a>
+          <a class="nav__mobileLink" href="application.html">Apply</a>
+          <a class="nav__mobileLink" href="tracking.html">Track Application</a>
+          <a class="nav__mobileLink" href="processing.html">Processing</a>
+          <a class="nav__mobileLink" href="release.html">Release</a>
+          <a class="nav__mobileLink" href="users.html">Users</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================
+       HERO SECTION
+       ========================= -->
+  <section class="hero" id="processingHero" aria-labelledby="processingHeroTitle">
+    <div class="hero__background">
+      <div class="hero__gradient"></div>
+      <div class="hero__particles"></div>
+      <div class="hero__glow hero__glow--primary"></div>
+      <div class="hero__glow hero__glow--secondary"></div>
+    </div>
+    
+    <div class="container hero__container">
+      <div class="hero__content">
+        <div class="hero__badge glass" role="status" aria-label="System status">
+          <span class="hero__badgeDot" aria-hidden="true"></span>
+          <span class="hero__badgeText">Processing Center · Queue Management</span>
+        </div>
+
+        <h1 class="hero__title" id="processingHeroTitle">
+          Application
+          <span class="hero__titleAccent">Processing</span>
+        </h1>
+
+        <p class="hero__subtitle" id="processingHeroSubtitle">
+          Efficiently manage and process passport applications with advanced queue management and real-time monitoring.
+        </p>
+
+        <div class="hero__cta" role="group" aria-label="Quick actions">
+          <a class="btn btn--primary btn--glow" href="#processing">
+            <span class="btn__icon">⚙</span>
+            Manage Queue
+          </a>
+          <a class="btn btn--ghost btn--glow" href="dashboard.html">
+            <span class="btn__icon">📊</span>
+            View Dashboard
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="heroCard glass">
+          <div class="heroCard__top">
+            <div class="heroCard__title">
+              <span class="heroCard__chip">Active</span>
+              <span>Queue Management</span>
+            </div>
+            <div class="heroCard__dots" aria-hidden="true">
+              <span class="dot dot--green"></span>
+              <span class="dot dot--green"></span>
+              <span class="dot dot--green"></span>
+            </div>
+          </div>
+
+          <div class="heroCard__skeleton" aria-hidden="true">
+            <div class="sk sk--line"></div>
+            <div class="sk sk--grid">
+              <div class="sk sk--tile"></div>
+              <div class="sk sk--tile"></div>
+            </div>
+            <div class="sk sk--line"></div>
+          </div>
+
+          <div class="heroCard__footer">
+            <div class="pill pill--neon">
+              <span class="pill__dot" aria-hidden="true"></span>
+              Smart Processing
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       MAIN
+       ========================= -->
+  <main class="main" id="main">
+    <!-- =========================
+         PROCESSING QUEUE SECTION
+         ========================= -->
+    <section class="section" id="processing" aria-labelledby="processingTitle">
+      <div class="container">
+        <header class="section__header">
+          <h1 class="section__title" id="processingTitle">Processing Queue</h1>
+          <p class="section__subtitle">
+            Manage and process passport applications through various stages
+          </p>
+          <button class="btn btn--ghost btn--small audioBtn" type="button" data-audio-target="#processing" aria-label="Play audio for processing section">
+            <span class="icon" aria-hidden="true"></span>
+            <span class="audioBtn__text">Play audio</span>
+          </button>
+        </header>
+
+        <!-- Queue Statistics -->
+        <div class="grid grid--dashboard">
+          <article class="kpi glass">
+            <div class="kpi__label">Pending Verification</div>
+            <div class="kpi__value mono" id="pendingVerification">247</div>
+            <div class="kpi__trend">
+              <span class="kpi__dot kpi__dot--up" aria-hidden="true"></span>
+              <span class="kpi__trendText">+12 today</span>
+            </div>
+          </article>
+
+          <article class="kpi glass">
+            <div class="kpi__label">In Progress</div>
+            <div class="kpi__value mono" id="inProgress">89</div>
+            <div class="kpi__trend">
+              <span class="kpi__dot kpi__dot--mid" aria-hidden="true"></span>
+              <span class="kpi__trendText">Stable</span>
+            </div>
+          </article>
+
+          <article class="kpi glass">
+            <div class="kpi__label">Ready for Next Stage</div>
+            <div class="kpi__value mono" id="readyNext">156</div>
+            <div class="kpi__trend">
+              <span class="kpi__dot kpi__dot--down" aria-hidden="true"></span>
+              <span class="kpi__trendText">-8 today</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Processing Queue Table -->
+        <article class="panel glass panel--span2" aria-label="Processing queue">
+          <header class="panel__header">
+            <h3 class="panel__title">Application Queue</h3>
+            <div class="panel__meta mono">Last updated: <time id="queueLastUpdated">11:45</time></div>
+          </header>
+
+          <!-- Filters -->
+          <div class="filters" role="group" aria-label="Queue filters">
+            <div class="filter-group">
+              <label class="label" for="stageFilter">Stage</label>
+              <select class="select" id="stageFilter" aria-label="Filter by stage">
+                <option value="all">All Stages</option>
+                <option value="verification">Document Verification</option>
+                <option value="biometric">Biometric Capture</option>
+                <option value="background">Background Check</option>
+                <option value="printing">Passport Printing</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="label" for="priorityFilter">Priority</label>
+              <select class="select" id="priorityFilter" aria-label="Filter by priority">
+                <option value="all">All Priorities</option>
+                <option value="express">Express</option>
+                <option value="normal">Normal</option>
+                <option value="urgent">Urgent</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="label" for="dateFilter">Date Range</label>
+              <select class="select" id="dateFilter" aria-label="Filter by date">
+                <option value="today">Today</option>
+                <option value="week">This Week</option>
+                <option value="month">This Month</option>
+                <option value="all">All Time</option>
+              </select>
+            </div>
+
+            <button class="btn btn--ghost btn--small" type="button" id="refreshQueue" aria-label="Refresh queue">
+              Refresh
+            </button>
+          </div>
+
+          <!-- Queue Table -->
+          <div class="tableWrap" role="region" aria-label="Processing queue table" tabindex="0">
+            <table class="table" id="processingTable">
+              <caption class="sr-only">Applications in processing queue</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Application #</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Stage</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col">Submitted</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="processingTableBody">
+                <tr>
+                  <td class="mono">NPATS-20260407-A1B2C3</td>
+                  <td>John Doe</td>
+                  <td><span class="badge badge--info">Document Verification</span></td>
+                  <td><span class="badge badge--warning">Express</span></td>
+                  <td class="mono">2026-04-07</td>
+                  <td>
+                    <div class="action-buttons" role="group" aria-label="Actions">
+                      <button class="btn btn--ghost btn--small" type="button" aria-label="View application">View</button>
+                      <button class="btn btn--primary btn--small" type="button" aria-label="Process application">Process</button>
+                      <button class="btn btn--secondary btn--small" type="button" aria-label="Transfer application" onclick="openTransferModal('NPATS-20260407-A1B2C3')">Transfer</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="mono">NPATS-20260407-9X8Y7Z</td>
+                  <td>Jane Smith</td>
+                  <td><span class="badge badge--success">Biometric Capture</span></td>
+                  <td><span class="badge badge--muted">Normal</span></td>
+                  <td class="mono">2026-04-06</td>
+                  <td>
+                    <div class="action-buttons" role="group" aria-label="Actions">
+                      <button class="btn btn--ghost btn--small" type="button" aria-label="View application">View</button>
+                      <button class="btn btn--primary btn--small" type="button" aria-label="Process application">Process</button>
+                      <button class="btn btn--secondary btn--small" type="button" aria-label="Transfer application" onclick="openTransferModal('NPATS-20260407-9X8Y7Z')">Transfer</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="mono">NPATS-20260407-Q2W3E4</td>
+                  <td>Michael Johnson</td>
+                  <td><span class="badge badge--muted">Background Check</span></td>
+                  <td><span class="badge badge--danger">Urgent</span></td>
+                  <td class="mono">2026-04-05</td>
+                  <td>
+                    <div class="action-buttons" role="group" aria-label="Actions">
+                      <button class="btn btn--ghost btn--small" type="button" aria-label="View application">View</button>
+                      <button class="btn btn--primary btn--small" type="button" aria-label="Process application">Process</button>
+                      <button class="btn btn--secondary btn--small" type="button" aria-label="Transfer application" onclick="openTransferModal('NPATS-20260407-Q2W3E4')">Transfer</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <footer class="panel__footer">
+            <div class="pagination" role="navigation" aria-label="Table pagination">
+              <button class="btn btn--ghost btn--small" type="button" id="prevPage" aria-label="Previous page">Previous</button>
+              <span class="pagination-info">Page 1 of 15</span>
+              <button class="btn btn--ghost btn--small" type="button" id="nextPage" aria-label="Next page">Next</button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Processing Tools -->
+        <article class="panel glass" aria-label="Processing tools">
+          <header class="panel__header">
+            <h3 class="panel__title">Processing Tools</h3>
+            <div class="panel__meta mono">Officer utilities</div>
+          </header>
+
+          <div class="processing-tools" role="list">
+            <div class="tool-item" role="listitem">
+              <div class="tool-item__icon" aria-hidden="true"></div>
+              <div class="tool-item__content">
+                <div class="tool-item__title">Batch Processing</div>
+                <div class="tool-item__description muted">Process multiple applications simultaneously</div>
+                <button class="btn btn--ghost btn--small" type="button" aria-label="Open batch processing">Start Batch</button>
+              </div>
+            </div>
+
+            <div class="tool-item" role="listitem">
+              <div class="tool-item__icon" aria-hidden="true"></div>
+              <div class="tool-item__content">
+                <div class="tool-item__title">Auto-Assignment</div>
+                <div class="tool-item__description muted">Automatically assign applications to officers</div>
+                <button class="btn btn--ghost btn--small" type="button" aria-label="Configure auto-assignment">Configure</button>
+              </div>
+            </div>
+
+            <div class="tool-item" role="listitem">
+              <div class="tool-item__icon" aria-hidden="true"></div>
+              <div class="tool-item__content">
+                <div class="tool-item__title">Priority Queue</div>
+                <div class="tool-item__description muted">Manage urgent and express applications</div>
+                <button class="btn btn--ghost btn--small" type="button" aria-label="View priority queue">View Queue</button>
+              </div>
+            </div>
+
+            <div class="tool-item" role="listitem">
+              <div class="tool-item__icon" aria-hidden="true"></div>
+              <div class="tool-item__content">
+                <div class="tool-item__title">Quality Control</div>
+                <div class="tool-item__description muted">Review and validate processed applications</div>
+                <button class="btn btn--ghost btn--small" type="button" aria-label="Open quality control">Start Review</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Stage Progress Overview -->
+        <article class="panel glass panel--span2" aria-label="Stage progress overview">
+          <header class="panel__header">
+            <h3 class="panel__title">Stage Progress Overview</h3>
+            <div class="panel__meta mono">Real-time statistics</div>
+          </header>
+
+          <div class="stage-progress">
+            <div class="progress-stage">
+              <div class="progress-stage__header">
+                <div class="progress-stage__title">Document Verification</div>
+                <div class="progress-stage__stats">
+                  <span class="mono">247 pending</span>
+                  <span class="mono">89 in progress</span>
+                </div>
+              </div>
+              <div class="progressBar" role="progressbar" aria-label="Document Verification progress" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100">
+                <div class="progressBar__fill" style="width: 72%"></div>
+              </div>
+            </div>
+
+            <div class="progress-stage">
+              <div class="progress-stage__header">
+                <div class="progress-stage__title">Biometric Capture</div>
+                <div class="progress-stage__stats">
+                  <span class="mono">156 pending</span>
+                  <span class="mono">45 in progress</span>
+                </div>
+              </div>
+              <div class="progressBar" role="progressbar" aria-label="Biometric Capture progress" aria-valuenow="54" aria-valuemin="0" aria-valuemax="100">
+                <div class="progressBar__fill progressBar__fill--indigo" style="width: 54%"></div>
+              </div>
+            </div>
+
+            <div class="progress-stage">
+              <div class="progress-stage__header">
+                <div class="progress-stage__title">Background Check</div>
+                <div class="progress-stage__stats">
+                  <span class="mono">89 pending</span>
+                  <span class="mono">23 in progress</span>
+                </div>
+              </div>
+              <div class="progressBar" role="progressbar" aria-label="Background Check progress" aria-valuenow="36" aria-valuemin="0" aria-valuemax="100">
+                <div class="progressBar__fill progressBar__fill--violet" style="width: 36%"></div>
+              </div>
+            </div>
+
+            <div class="progress-stage">
+              <div class="progress-stage__header">
+                <div class="progress-stage__title">Passport Printing</div>
+                <div class="progress-stage__stats">
+                  <span class="mono">45 pending</span>
+                  <span class="mono">12 in progress</span>
+                </div>
+              </div>
+              <div class="progressBar" role="progressbar" aria-label="Passport Printing progress" aria-valuenow="28" aria-valuemin="0" aria-valuemax="100">
+                <div class="progressBar__fill progressBar__fill--green" style="width: 28%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Transfer History -->
+        <article class="panel glass panel--span2" aria-label="Transfer history">
+          <header class="panel__header">
+            <h3 class="panel__title">Application Transfer History</h3>
+            <div class="panel__meta mono">Recent transfers across districts</div>
+          </header>
+
+          <div class="transfer-history" id="transferHistory">
+            <div class="transfer-item">
+              <div class="transfer-info">
+                <span class="transfer-from">Maseru</span>
+                <span class="transfer-arrow">></span>
+                <span class="transfer-to">Berea</span>
+              </div>
+              <div class="transfer-details">
+                <span class="transfer-date">2026-04-07</span>
+                <span class="transfer-officer">By: Officer Johnson</span>
+              </div>
+            </div>
+            <div class="transfer-item">
+              <div class="transfer-info">
+                <span class="transfer-from">Leribe</span>
+                <span class="transfer-arrow">></span>
+                <span class="transfer-to">Mafeteng</span>
+              </div>
+              <div class="transfer-details">
+                <span class="transfer-date">2026-04-06</span>
+                <span class="transfer-officer">By: Officer Smith</span>
+              </div>
+            </div>
+            <div class="transfer-item">
+              <div class="transfer-info">
+                <span class="transfer-from">Butha-Buthe</span>
+                <span class="transfer-arrow">></span>
+                <span class="transfer-to">Maseru</span>
+              </div>
+              <div class="transfer-details">
+                <span class="transfer-date">2026-04-05</span>
+                <span class="transfer-officer">By: Officer Williams</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================
+         AI & AUTOMATION SECTION
+         ========================= -->
+    <section class="section" id="ai-automation" aria-labelledby="aiAutomationTitle">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="aiAutomationTitle">AI & Automation</h2>
+          <p class="section__subtitle">
+            Revolutionary AI-powered features that anticipate needs, automate workflows, and ensure flawless processing.
+          </p>
+          <button class="btn btn--ghost btn--small audioBtn" type="button" data-audio-target="#ai-automation" aria-label="Play audio for AI section">
+            <span class="icon" aria-hidden="true">-</span>
+            <span class="audioBtn__text">Play audio</span>
+          </button>
+        </header>
+
+        <div class="grid grid--features" role="list">
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">AI Application Assistant</h3>
+            <p class="card__text">
+              Auto-fill forms using ML algorithms, predict missing information, and provide real-time error correction.
+            </p>
+            <div class="card__meta mono">AI Engine: GPT-Vision + NLP</div>
+          </article>
+
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">Document Recognition AI</h3>
+            <p class="card__text">
+              Advanced OCR for passports, IDs, and documents with 99.9% accuracy and instant validation.
+            </p>
+            <div class="card__meta mono">OCR: Deep Learning v3.0</div>
+          </article>
+
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">Predictive Processing</h3>
+            <p class="card__text">
+              AI-powered timeline predictions with intelligent alerts for delays and optimization suggestions.
+            </p>
+            <div class="card__meta mono">Prediction: 95% accuracy</div>
+          </article>
+
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">Fraud Detection AI</h3>
+            <p class="card__text">
+              Real-time anomaly detection with behavioral analysis and pattern recognition for security.
+            </p>
+            <div class="card__meta mono">Security: Neural Network v2</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       FOOTER
+       ========================= -->
+  <footer class="footer" aria-label="Footer">
+    <div class="container footer__container glass">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__logo" aria-hidden="true">NPATS</div>
+          <p class="footer__text muted">
+            Efficient passport application processing and queue management
+          </p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer links">
+          <a class="footer__link" href="index.html">Home</a>
+          <a class="footer__link" href="#privacy">Privacy</a>
+          <a class="footer__link" href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="muted"> 2026 NPATS. All rights reserved.</span>
+        <a class="footer__link muted" href="index.html#top">Back to home</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Transfer Modal -->
+  <div class="transfer-modal" id="transferModal">
+    <div class="transfer-modal__content glass">
+      <div class="transfer-modal__header">
+        <h3 class="transfer-modal__title">Transfer Application</h3>
+        <button class="transfer-modal__close" onclick="closeTransferModal()" aria-label="Close modal">×</button>
+      </div>
+      
+      <div class="transfer-modal__body">
+        <div class="transfer-modal__field">
+          <label class="transfer-modal__label" for="transferDistrict">Select Target District</label>
+          <select class="select" id="transferDistrict" aria-label="Select target district">
+            <option value="">Select district</option>
+            <option value="berea">Berea</option>
+            <option value="butha-buthe">Butha-Buthe</option>
+            <option value="leribe">Leribe</option>
+            <option value="mafeteng">Mafeteng</option>
+            <option value="maseru">Maseru</option>
+            <option value="mohales-hoek">Mohale's Hoek</option>
+            <option value="mokhotlong">Mokhotlong</option>
+            <option value="qachas-nek">Qacha's Nek</option>
+            <option value="quthing">Quthing</option>
+            <option value="thaba-tseka">Thaba-Tseka</option>
+          </select>
+        </div>
+        
+        <div class="transfer-modal__field">
+          <label class="transfer-modal__label" for="transferOfficer">Officer Name</label>
+          <input class="input" type="text" id="transferOfficer" placeholder="Enter officer name" aria-label="Enter officer name">
+        </div>
+        
+        <div class="transfer-modal__field">
+          <label class="transfer-modal__label" for="transferReason">Transfer Reason</label>
+          <textarea class="input" id="transferReason" placeholder="Enter reason for transfer" rows="3" aria-label="Enter transfer reason"></textarea>
+        </div>
+      </div>
+      
+      <div class="transfer-modal__footer">
+        <button class="btn btn--ghost" onclick="closeTransferModal()" aria-label="Cancel transfer">Cancel</button>
+        <button class="btn btn--primary" onclick="executeTransfer()" aria-label="Execute transfer">Transfer Application</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js" defer></script>
+  <script src="js/processing.js" defer></script>
+  <script src="js/districts.js" defer></script>
+</body>
+</html>

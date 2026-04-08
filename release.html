@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    NPATS - National Passport Application Tracking System
+    Release Management Interface
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="NPATS Release - Manage passport collection and release" />
+  <title>Release · NPATS</title>
+
+  <!-- External styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/futuristic.css" />
+
+  <!-- Preconnects for future font/icon CDNs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body class="app" id="top">
+  <!-- Background: animated gradient + glow layers -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__gradient"></div>
+    <div class="bg__grid"></div>
+    <div class="bg__glow bg__glow--a"></div>
+    <div class="bg__glow bg__glow--b"></div>
+    <div class="bg__noise"></div>
+  </div>
+
+  <!-- Skip link (accessibility) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =========================
+       HEADER / NAVBAR
+       ========================= -->
+  <header class="header header--sticky" id="header">
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav__container">
+        <!-- Brand -->
+        <a class="brand" href="index.html" aria-label="NPATS Home">
+          <span class="brand__mark" aria-hidden="true">
+            <span class="brand__orb"></span>
+            <span class="brand__pulse"></span>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">NPATS</span>
+            <span class="brand__tag">National Passport Application Tracking System</span>
+          </span>
+        </a>
+
+        <!-- Desktop links -->
+        <div class="nav__links" id="navLinks" role="navigation" aria-label="Site">
+          <a class="nav__link" href="index.html">Home</a>
+          <a class="nav__link" href="dashboard.html">Dashboard</a>
+          <a class="nav__link" href="application.html">Apply</a>
+          <a class="nav__link" href="tracking.html">Track Application</a>
+          <a class="nav__link" href="processing.html">Processing</a>
+          <a class="nav__link" href="release.html">Release</a>
+          <a class="nav__link" href="users.html">Users</a>
+        </div>
+
+        <!-- Actions -->
+        <div class="nav__actions">
+          <button class="btn btn--ghost btn--icon" type="button" id="themeToggle" aria-label="Toggle theme" aria-pressed="false">
+            <span class="icon" aria-hidden="true"></span>
+          </button>
+
+          <!-- Language selector -->
+          <label class="sr-only" for="langSelect">Language</label>
+          <select class="select select--nav" id="langSelect" aria-label="Select language">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+          </select>
+
+          <!-- Auth buttons -->
+          <a class="btn btn--primary" href="login.php" id="loginBtn" aria-label="Sign in to live portal">Sign in</a>
+          <a class="btn btn--primary" href="#logout" id="logoutBtn" aria-label="Logout" hidden>Logout</a>
+
+          <!-- Mobile menu toggle -->
+          <button
+            class="btn btn--ghost btn--icon nav__toggle"
+            type="button"
+            id="navToggle"
+            aria-label="Open menu"
+            aria-controls="mobileMenu"
+            aria-expanded="false"
+          >
+            <span class="icon" aria-hidden="true">=</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu panel -->
+      <div class="nav__mobile" id="mobileMenu" aria-label="Mobile navigation" hidden>
+        <div class="nav__mobileInner glass">
+          <a class="nav__mobileLink" href="index.html">Home</a>
+          <a class="nav__mobileLink" href="dashboard.html">Dashboard</a>
+          <a class="nav__mobileLink" href="application.html">Apply</a>
+          <a class="nav__mobileLink" href="tracking.html">Track Application</a>
+          <a class="nav__mobileLink" href="processing.html">Processing</a>
+          <a class="nav__mobileLink" href="release.html">Release</a>
+          <a class="nav__mobileLink" href="users.html">Users</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================
+       MAIN
+       ========================= -->
+  <main class="main" id="main">
+    <!-- =========================
+         RELEASE MANAGEMENT SECTION
+         ========================= -->
+    <section class="section" id="release" aria-labelledby="releaseTitle">
+      <div class="container">
+        <header class="section__header">
+          <h1 class="section__title" id="releaseTitle">Passport Release Management</h1>
+          <p class="section__subtitle">
+            Manage passport collection, verification, and release processes
+          </p>
+          <button class="btn btn--ghost btn--small audioBtn" type="button" data-audio-target="#release" aria-label="Play audio for release section">
+            <span class="icon" aria-hidden="true"></span>
+            <span class="audioBtn__text">Play audio</span>
+          </button>
+        </header>
+
+        <!-- Release Statistics -->
+        <div class="grid grid--dashboard">
+          <article class="kpi glass">
+            <div class="kpi__label">Ready for Collection</div>
+            <div class="kpi__value mono" id="readyCollection">642</div>
+            <div class="kpi__trend">
+              <span class="kpi__dot kpi__dot--up" aria-hidden="true"></span>
+              <span class="kpi__trendText">+18 today</span>
+            </div>
+          </article>
+
+          <article class="kpi glass">
+            <div class="kpi__label">Collected Today</div>
+            <div class="kpi__value mono" id="collectedToday">87</div>
+            <div class="kpi__trend">
+              <span class="kpi__dot kpi__dot--mid" aria-hidden="true"></span>
+              <span class="kpi__trendText">On track</span>
+            </div>
+          </article>
+
+          <article class="kpi glass">
+            <div class="kpi__label">Pending Verification</div>
+            <div class="kpi__value mono" id="pendingVerification">23</div>
+            <div class="kpi__trend">
+              <span class="kpi__dot kpi__dot--down" aria-hidden="true"></span>
+              <span class="kpi__trendText">-5 today</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Collection Queue -->
+        <article class="panel glass panel--span2" aria-label="Collection queue">
+          <header class="panel__header">
+            <h3 class="panel__title">Collection Queue</h3>
+            <div class="panel__meta mono">Last updated: <time id="collectionLastUpdated">11:52</time></div>
+          </header>
+
+          <!-- Collection Form -->
+          <div class="collection-form">
+            <form class="form" id="collectionForm" action="release.php" method="post" aria-label="Passport collection form">
+              <div class="form__field">
+                <label class="label" for="collectionApplicationNumber">Application Number</label>
+                <div class="inputGroup">
+                  <input
+                    class="input"
+                    type="text"
+                    id="collectionApplicationNumber"
+                    name="application_number"
+                    placeholder="e.g., NPATS-20260407-A1B2C3"
+                    autocomplete="off"
+                    required
+                  />
+                  <button class="btn btn--primary btn--glow" type="button" id="verifyApplication" aria-label="Verify application">Verify</button>
+                </div>
+              </div>
+
+              <div class="form__field">
+                <label class="label" for="collectorId">Collector's ID Number</label>
+                <input
+                  class="input"
+                  type="text"
+                  id="collectorId"
+                  name="collector_id"
+                  placeholder="National ID or Passport Number"
+                  autocomplete="off"
+                  required
+                />
+              </div>
+
+              <div class="form__field">
+                <label class="label" for="collectorName">Collector's Full Name</label>
+                <input
+                  class="input"
+                  type="text"
+                  id="collectorName"
+                  name="collector_name"
+                  placeholder="Enter full legal name"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="form__field">
+                <label class="label" for="relationship">Relationship to Applicant</label>
+                <select class="select" id="relationship" name="relationship" aria-label="Select relationship" required>
+                  <option value="" selected disabled>Select relationship</option>
+                  <option value="self">Self (Applicant)</option>
+                  <option value="parent">Parent</option>
+                  <option value="spouse">Spouse</option>
+                  <option value="sibling">Sibling</option>
+                  <option value="child">Child (18+)</option>
+                  <option value="legal-guardian">Legal Guardian</option>
+                  <option value="authorized">Authorized Representative</option>
+                </select>
+              </div>
+
+              <div class="form__actions" role="group" aria-label="Collection actions">
+                <button class="btn btn--primary btn--glow" type="submit" id="processCollection" aria-label="Process collection">
+                  Process Collection
+                </button>
+                <button class="btn btn--ghost" type="reset" id="resetCollection" aria-label="Reset form">
+                  Reset
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Collection Results -->
+          <div class="collection-results" id="collectionResults" hidden>
+            <div class="collection-details">
+              <h4>Application Details</h4>
+              <div class="detail-grid">
+                <div class="detail-item">
+                  <span class="detail-label">Application Number:</span>
+                  <span class="detail-value mono" id="detailAppNumber">--</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Applicant Name:</span>
+                  <span class="detail-value" id="detailAppName">--</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Passport Type:</span>
+                  <span class="detail-value" id="detailPassportType">--</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Ready Since:</span>
+                  <span class="detail-value mono" id="detailReadyDate">--</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="verification-status">
+              <h4>Verification Status</h4>
+              <div class="status-checklist">
+                <div class="checklist-item">
+                  <input type="checkbox" id="identityVerified" checked disabled>
+                  <label for="identityVerified">Identity Verified</label>
+                </div>
+                <div class="checklist-item">
+                  <input type="checkbox" id="documentsValid" checked disabled>
+                  <label for="documentsValid">Documents Valid</label>
+                </div>
+                <div class="checklist-item">
+                  <input type="checkbox" id="paymentsCleared" checked disabled>
+                  <label for="paymentsCleared">Payments Cleared</label>
+                </div>
+                <div class="checklist-item">
+                  <input type="checkbox" id="passportReady" checked disabled>
+                  <label for="passportReady">Passport Ready for Collection</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="collection-actions">
+              <button class="btn btn--success btn--glow" type="button" id="confirmCollection" aria-label="Confirm passport collection">
+                Confirm Collection
+              </button>
+              <button class="btn btn--ghost" type="button" id="printReceipt" aria-label="Print collection receipt">
+                Print Receipt
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Recent Collections -->
+        <article class="panel glass" aria-label="Recent collections">
+          <header class="panel__header">
+            <h3 class="panel__title">Recent Collections</h3>
+            <div class="panel__meta mono">Today's activity</div>
+          </header>
+
+          <div class="recent-collections" role="list">
+            <div class="collection-item" role="listitem">
+              <div class="collection-item__header">
+                <div class="collection-item__app-number mono">NPATS-20260407-A1B2C3</div>
+                <div class="collection-item__time mono">11:45 AM</div>
+              </div>
+              <div class="collection-item__details">
+                <div class="collection-item__name">John Doe</div>
+                <div class="collection-item__collector">Collected by: Self</div>
+              </div>
+              <div class="collection-item__status">
+                <span class="badge badge--success">Completed</span>
+              </div>
+            </div>
+
+            <div class="collection-item" role="listitem">
+              <div class="collection-item__header">
+                <div class="collection-item__app-number mono">NPATS-20260407-9X8Y7Z</div>
+                <div class="collection-item__time mono">10:30 AM</div>
+              </div>
+              <div class="collection-item__details">
+                <div class="collection-item__name">Jane Smith</div>
+                <div class="collection-item__collector">Collected by: Spouse</div>
+              </div>
+              <div class="collection-item__status">
+                <span class="badge badge--success">Completed</span>
+              </div>
+            </div>
+
+            <div class="collection-item" role="listitem">
+              <div class="collection-item__header">
+                <div class="collection-item__app-number mono">NPATS-20260407-Q2W3E4</div>
+                <div class="collection-item__time mono">09:15 AM</div>
+              </div>
+              <div class="collection-item__details">
+                <div class="collection-item__name">Michael Johnson</div>
+                <div class="collection-item__collector">Collected by: Authorized Rep</div>
+              </div>
+              <div class="collection-item__status">
+                <span class="badge badge--success">Completed</span>
+              </div>
+            </div>
+          </div>
+
+          <footer class="panel__footer">
+            <button class="btn btn--ghost btn--small" type="button" id="viewAllCollections" aria-label="View all collections">
+              View All Collections
+            </button>
+          </footer>
+        </article>
+
+        <!-- Release Reports -->
+        <article class="panel glass panel--span2" aria-label="Release reports">
+          <header class="panel__header">
+            <h3 class="panel__title">Release Reports</h3>
+            <div class="panel__meta mono">Daily statistics</div>
+          </header>
+
+          <div class="report-summary">
+            <div class="report-chart">
+              <h4>Collection Trends (Last 7 Days)</h4>
+              <div class="chart-placeholder" aria-label="Collection trends chart">
+                <!-- Chart would be rendered here -->
+                <div class="chart-bars">
+                  <div class="chart-bar" style="height: 60%" title="Mon: 45"></div>
+                  <div class="chart-bar" style="height: 80%" title="Tue: 62"></div>
+                  <div class="chart-bar" style="height: 70%" title="Wed: 54"></div>
+                  <div class="chart-bar" style="height: 90%" title="Thu: 71"></div>
+                  <div class="chart-bar" style="height: 85%" title="Fri: 67"></div>
+                  <div class="chart-bar" style="height: 75%" title="Sat: 58"></div>
+                  <div class="chart-bar" style="height: 95%" title="Sun: 87"></div>
+                </div>
+                <div class="chart-labels">
+                  <span>Mon</span>
+                  <span>Tue</span>
+                  <span>Wed</span>
+                  <span>Thu</span>
+                  <span>Fri</span>
+                  <span>Sat</span>
+                  <span>Sun</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="report-stats">
+              <div class="stat-group">
+                <h4>Today's Summary</h4>
+                <div class="stat-list">
+                  <div class="stat-item">
+                    <span class="stat-item__label">Total Collected:</span>
+                    <span class="stat-item__value mono">87</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-item__label">Self Collection:</span>
+                    <span class="stat-item__value mono">52</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-item__label">Authorized Collection:</span>
+                    <span class="stat-item__value mono">35</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-item__label">Average Time:</span>
+                    <span class="stat-item__value mono">3.2 min</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="panel__footer">
+            <div class="report-actions">
+              <button class="btn btn--ghost btn--small" type="button" id="exportReport" aria-label="Export report">
+                Export Report
+              </button>
+              <button class="btn btn--ghost btn--small" type="button" id="printReport" aria-label="Print report">
+                Print Report
+              </button>
+              <button class="btn btn--ghost btn--small" type="button" id="scheduleReport" aria-label="Schedule report">
+                Schedule Report
+              </button>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       FOOTER
+       ========================= -->
+  <footer class="footer" aria-label="Footer">
+    <div class="container footer__container glass">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__logo" aria-hidden="true">NPATS</div>
+          <p class="footer__text muted">
+            Secure passport collection and release management
+          </p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer links">
+          <a class="footer__link" href="index.html">Home</a>
+          <a class="footer__link" href="#privacy">Privacy</a>
+          <a class="footer__link" href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="muted">© <span id="year">2026</span> NPATS. All rights reserved.</span>
+        <a class="footer__link muted" href="index.html#top">Back to home</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js" defer></script>
+  <script src="js/release.js" defer></script>
+</body>
+</html>

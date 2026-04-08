@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    NPATS — National Passport Application Tracking System
+    Landing / Dashboard Interface (Static HTML Preview)
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="NPATS — Track your passport application journey in real time." />
+  <title>NPATS · National Passport Application Tracking System</title>
+
+  <!-- External styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/futuristic.css" />
+  <link rel="stylesheet" href="css/glassmorphism.css" />
+
+  <!-- Preconnects for future font/icon CDNs (optional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body class="app" id="top">
+  <!-- Background: animated gradient + glow layers (styling in style.css) -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__gradient"></div>
+    <div class="bg__grid"></div>
+    <div class="bg__glow bg__glow--a"></div>
+    <div class="bg__glow bg__glow--b"></div>
+    <div class="bg__noise"></div>
+  </div>
+
+  <!-- Skip link (accessibility) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Include shared navigation -->
+  <div id="sharedNavigation"></div>
+
+  <!-- =========================
+       MAIN
+       ========================= -->
+  <main class="main" id="main">
+    <!-- =========================
+         HERO SECTION
+         ========================= -->
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero__background">
+        <div class="hero__gradient"></div>
+        <div class="hero__particles"></div>
+        <div class="hero__glow hero__glow--primary"></div>
+        <div class="hero__glow hero__glow--secondary"></div>
+      </div>
+      
+      <div class="container hero__container">
+        <div class="hero__content">
+          <div class="hero__badge glass" role="status" aria-label="System status">
+            <span class="hero__badgeDot" aria-hidden="true"></span>
+            <span class="hero__badgeText">Government-grade security · Real-time visibility</span>
+          </div>
+
+          <button class="btn btn--ghost btn--small audioBtn" type="button" data-audio-target="#home" aria-label="Play audio for hero section">
+            <span class="icon" aria-hidden="true">🔊</span>
+            <span class="audioBtn__text">Play audio</span>
+          </button>
+
+          <h1 class="hero__title" id="heroTitle">
+            Track Your Passport Journey
+            <span class="hero__titleAccent">in Real Time</span>
+          </h1>
+
+          <p class="hero__subtitle" id="heroSubtitle">
+            A seamless, transparent, and secure way to manage your passport application—from submission to collection.
+          </p>
+
+          <div class="hero__cta" role="group" aria-label="Primary actions">
+            <a class="btn btn--primary btn--glow" href="login.php" id="ctaPortal">Sign in to live portal</a>
+            <a class="btn btn--ghost btn--glow" href="application.html" id="ctaApply">Apply (UI demo)</a>
+            <a class="btn btn--ghost btn--glow" href="tracking.html" id="ctaTrack">Track (UI demo)</a>
+          </div>
+
+          <p class="hero__portalHint muted">
+            The live system uses PHP, MySQL, and role-based dashboards after you
+            <a href="login.php">sign in</a>. The Apply and Track links above are interactive previews that work without a database.
+          </p>
+
+          <dl class="hero__stats" aria-label="Quick stats (sample)">
+            <div class="hero__stat glass">
+              <dt class="hero__statLabel">Avg. Processing</dt>
+              <dd class="hero__statValue"><span class="mono">7–14</span> days</dd>
+            </div>
+            <div class="hero__stat glass">
+              <dt class="hero__statLabel">Verification</dt>
+              <dd class="hero__statValue"><span class="mono">99.2%</span> success</dd>
+            </div>
+            <div class="hero__stat glass">
+              <dt class="hero__statLabel">Uptime</dt>
+              <dd class="hero__statValue"><span class="mono">24/7</span> monitoring</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Hero visual -->
+        <div class="hero__visual" aria-label="Dashboard preview (decorative)">
+          <div class="heroCard glass">
+            <div class="heroCard__top">
+              <div class="heroCard__title">
+                <span class="heroCard__chip">Live</span>
+                <span>NPATS Control Panel</span>
+              </div>
+              <div class="heroCard__dots" aria-hidden="true">
+                <span class="dot dot--red"></span>
+                <span class="dot dot--yellow"></span>
+                <span class="dot dot--green"></span>
+              </div>
+            </div>
+
+            <!-- Skeleton / loading preview -->
+            <div class="heroCard__skeleton" aria-hidden="true">
+              <div class="sk sk--line"></div>
+              <div class="sk sk--line"></div>
+              <div class="sk sk--grid">
+                <div class="sk sk--tile"></div>
+                <div class="sk sk--tile"></div>
+                <div class="sk sk--tile"></div>
+              </div>
+              <div class="sk sk--bar"></div>
+            </div>
+
+            <div class="heroCard__footer">
+              <div class="pill">
+                <span class="pill__dot" aria-hidden="true"></span>
+                Encryption: AES-256 (preview)
+              </div>
+              <div class="pill pill--neon">Role-based access</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         FEATURE GRID
+         ========================= -->
+    <section class="section" id="features" aria-labelledby="featuresTitle">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="featuresTitle">Futuristic features built for trust</h2>
+          <p class="section__subtitle">
+            Designed for applicants, officers, and administrators—one secure platform with clear, auditable workflows.
+          </p>
+          <button class="btn btn--ghost btn--small audioBtn" type="button" data-audio-target="#features" aria-label="Play audio for features section">
+            <span class="icon" aria-hidden="true">🔊</span>
+            <span class="audioBtn__text">Play audio</span>
+          </button>
+        </header>
+
+        <div class="grid grid--features" role="list">
+          <!-- Feature Card 1 -->
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">⌁</div>
+            <h3 class="card__title">Real-time tracking</h3>
+            <p class="card__text">
+              See every stage—from submission to release—with timestamps, status, and transparent progress.
+            </p>
+            <div class="card__meta mono">Tracking engine: vNext (preview)</div>
+          </article>
+
+          <!-- Feature Card 2 -->
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">⟠</div>
+            <h3 class="card__title">Secure processing</h3>
+            <p class="card__text">
+              Session-based role access, encrypted workflows, and prepared statements to prevent injection attacks.
+            </p>
+            <div class="card__meta mono">Security posture: hardened</div>
+          </article>
+
+          <!-- Feature Card 3 -->
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">⚡</div>
+            <h3 class="card__title">Fast verification</h3>
+            <p class="card__text">
+              Streamlined officer tools reduce delays with structured stage updates and smart queues.
+            </p>
+            <div class="card__meta mono">Queue: optimized</div>
+          </article>
+
+          <!-- Feature Card 4 -->
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">⧉</div>
+            <h3 class="card__title">Digital records</h3>
+            <p class="card__text">
+              Centralized application data and stage history—auditable and ready for reporting.
+            </p>
+            <div class="card__meta mono">Audit log: enabled</div>
+          </article>
+
+          <!-- Feature Card 5 -->
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">✦</div>
+            <h3 class="card__title">Notifications</h3>
+            <p class="card__text">
+              Receive updates when your passport is ready for collection (email/SMS-ready integration).
+            </p>
+            <div class="card__meta mono">Channels: email · sms</div>
+          </article>
+
+          <!-- Feature Card 6 -->
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">⛨</div>
+            <h3 class="card__title">Role-based access</h3>
+            <p class="card__text">
+              Admin, officer, and applicant views—each with tailored controls and protected routes.
+            </p>
+            <div class="card__meta mono">RBAC: session-based</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         CONTACT SECTION
+         ========================= -->
+    <section class="section" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="contactTitle">Contact</h2>
+          <p class="section__subtitle">For support and enquiries.</p>
+          <button class="btn btn--ghost btn--small audioBtn" type="button" data-audio-target="#contact" aria-label="Play audio for contact section">
+            <span class="icon" aria-hidden="true">-</span>
+            <span class="audioBtn__text">Play audio</span>
+          </button>
+        </header>
+
+        <div class="grid grid--contact">
+          <article class="panel glass">
+            <header class="panel__header">
+              <h3 class="panel__title">Support center</h3>
+              <div class="panel__meta muted">Hours: 08:00-17:00</div>
+            </header>
+
+            <ul class="contactList" aria-label="Contact options">
+              <li class="contactList__item">
+                <span class="contactList__icon" aria-hidden="true">-</span>
+                <span class="contactList__label">Email</span>
+                <a class="contactList__value mono" href="mailto:support@npats.gov.example">support@npats.gov.example</a>
+              </li>
+              <li class="contactList__item">
+                <span class="contactList__icon" aria-hidden="true">-</span>
+                <span class="contactList__label">Phone</span>
+                <a class="contactList__value mono" href="tel:+233000000000">+233 000 000 000</a>
+              </li>
+              <li class="contactList__item">
+                <span class="contactList__icon" aria-hidden="true">-</span>
+                <span class="contactList__label">Office</span>
+                <span class="contactList__value muted">National Passport Office</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="panel glass">
+            <header class="panel__header">
+              <h3 class="panel__title">Send a message</h3>
+              <div class="panel__meta muted">We'll respond within 24 hours</div>
+            </header>
+
+            <form class="form" id="contactForm" action="#contact" method="post" aria-label="Contact form">
+              <div class="field">
+                <label class="label" for="contactName">Name</label>
+                <input class="input" id="contactName" name="name" type="text" placeholder="Your name" autocomplete="name" />
+              </div>
+
+              <div class="field">
+                <label class="label" for="contactEmail">Email</label>
+                <input class="input" id="contactEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" />
+              </div>
+
+              <div class="field">
+                <label class="label" for="contactMessage">Message</label>
+                <textarea class="textarea" id="contactMessage" name="message" rows="4" placeholder="How can we help?" aria-label="Message"></textarea>
+              </div>
+
+              <div class="form__actions" role="group" aria-label="Contact actions">
+                <button class="btn btn--primary btn--glow" type="submit">Send</button>
+                <button class="btn btn--ghost" type="reset">Reset</button>
+              </div>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Include shared footer -->
+  <div id="sharedFooter"></div>
+
+  <!-- Scripts -->
+  <script src="app.js" defer></script>
+  <script>
+    // Check authentication status and redirect if logged in
+    fetch('check_auth.php')
+      .then(response => response.json())
+      .then(data => {
+        if (data.authenticated && data.redirect) {
+          window.location.href = data.redirect;
+        }
+      })
+      .catch(error => {
+        console.log('Auth check failed, showing public site');
+      });
+
+    // Load shared components
+    fetch('components/navigation.html')
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById('sharedNavigation').innerHTML = html;
+      })
+      .catch(error => console.error('Error loading navigation:', error));
+
+    fetch('components/footer.html')
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById('sharedFooter').innerHTML = html;
+      })
+      .catch(error => console.error('Error loading footer:', error));
+
+    // Load shared functionality
+    const script = document.createElement('script');
+    script.src = 'components/shared.js';
+    script.defer = true;
+    document.head.appendChild(script);
+  </script>
+</body>
+</html>

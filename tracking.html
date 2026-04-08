@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    NPATS - National Passport Application Tracking System
+    Application Tracking Interface
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="NPATS Tracking - Track your passport application status" />
+  <title>Track Application · NPATS</title>
+
+  <!-- External styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/futuristic.css" />
+  <link rel="stylesheet" href="css/glassmorphism.css" />
+
+  <!-- Preconnects for future font/icon CDNs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body class="app" id="top">
+  <!-- Background: animated gradient + glow layers -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__gradient"></div>
+    <div class="bg__grid"></div>
+    <div class="bg__glow bg__glow--a"></div>
+    <div class="bg__glow bg__glow--b"></div>
+    <div class="bg__noise"></div>
+  </div>
+
+  <!-- Skip link (accessibility) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =========================
+       HEADER / NAVBAR
+       ========================= -->
+  <header class="header header--sticky" id="header">
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav__container">
+        <!-- Brand -->
+        <a class="brand" href="index.html" aria-label="NPATS Home">
+          <span class="brand__mark" aria-hidden="true">
+            <span class="brand__orb"></span>
+            <span class="brand__pulse"></span>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">NPATS</span>
+            <span class="brand__tag">National Passport Application Tracking System</span>
+          </span>
+        </a>
+
+        <!-- Desktop links -->
+        <div class="nav__links" id="navLinks" role="navigation" aria-label="Site">
+          <a class="nav__link" href="index.html">Home</a>
+          <a class="nav__link" href="dashboard.html">Dashboard</a>
+          <a class="nav__link" href="application.html">Apply</a>
+          <a class="nav__link" href="tracking.html">Track Application</a>
+          <a class="nav__link" href="users.html">Users</a>
+        </div>
+
+        <!-- Actions -->
+        <div class="nav__actions">
+          <button class="btn btn--ghost btn--icon" type="button" id="themeToggle" aria-label="Toggle theme" aria-pressed="false">
+            <span class="icon" aria-hidden="true"></span>
+          </button>
+
+          <!-- Language selector -->
+          <label class="sr-only" for="langSelect">Language</label>
+          <select class="select select--nav" id="langSelect" aria-label="Select language">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+          </select>
+
+          <!-- Auth buttons -->
+          <a class="btn btn--primary" href="login.php" id="loginBtn" aria-label="Sign in to live portal">Sign in</a>
+          <a class="btn btn--primary" href="#logout" id="logoutBtn" aria-label="Logout" hidden>Logout</a>
+
+          <!-- Mobile menu toggle -->
+          <button
+            class="btn btn--ghost btn--icon nav__toggle"
+            type="button"
+            id="navToggle"
+            aria-label="Open menu"
+            aria-controls="mobileMenu"
+            aria-expanded="false"
+          >
+            <span class="icon" aria-hidden="true">=</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu panel -->
+      <div class="nav__mobile" id="mobileMenu" aria-label="Mobile navigation" hidden>
+        <div class="nav__mobileInner glass">
+          <a class="nav__mobileLink" href="index.html">Home</a>
+          <a class="nav__mobileLink" href="dashboard.html">Dashboard</a>
+          <a class="nav__mobileLink" href="application.html">Apply</a>
+          <a class="nav__mobileLink" href="tracking.html">Track Application</a>
+          <a class="nav__mobileLink" href="users.html">Users</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================
+       HERO SECTION
+       ========================= -->
+  <section class="hero" id="trackHero" aria-labelledby="trackHeroTitle">
+    <div class="hero__background">
+      <div class="hero__gradient"></div>
+      <div class="hero__particles"></div>
+      <div class="hero__glow hero__glow--primary"></div>
+      <div class="hero__glow hero__glow--secondary"></div>
+    </div>
+    
+    <div class="container hero__container">
+      <div class="hero__content">
+        <div class="hero__badge glass" role="status" aria-label="System status">
+          <span class="hero__badgeDot" aria-hidden="true"></span>
+          <span class="hero__badgeText">Real-time Tracking · Secure Access</span>
+        </div>
+
+        <h1 class="hero__title" id="trackHeroTitle">
+          Track Your
+          <span class="hero__titleAccent">Application</span>
+        </h1>
+
+        <p class="hero__subtitle" id="trackHeroSubtitle">
+          Monitor your passport application progress with instant updates and detailed status information.
+        </p>
+
+        <div class="hero__cta" role="group" aria-label="Quick actions">
+          <a class="btn btn--primary btn--glow" href="#trackingForm">
+            <span class="btn__icon">🔍</span>
+            Track Now
+          </a>
+          <a class="btn btn--ghost btn--glow" href="application.html">
+            <span class="btn__icon">📝</span>
+            New Application
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="heroCard glass">
+          <div class="heroCard__top">
+            <div class="heroCard__title">
+              <span class="heroCard__chip">Live</span>
+              <span>Tracking Dashboard</span>
+            </div>
+            <div class="heroCard__dots" aria-hidden="true">
+              <span class="dot dot--green"></span>
+              <span class="dot dot--green"></span>
+              <span class="dot dot--green"></span>
+            </div>
+          </div>
+
+          <div class="heroCard__skeleton" aria-hidden="true">
+            <div class="sk sk--line"></div>
+            <div class="sk sk--grid">
+              <div class="sk sk--tile"></div>
+              <div class="sk sk--tile"></div>
+            </div>
+            <div class="sk sk--line"></div>
+          </div>
+
+          <div class="heroCard__footer">
+            <div class="pill pill--neon">
+              <span class="pill__dot" aria-hidden="true"></span>
+              Instant Updates
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       MAIN
+       ========================= -->
+  <main class="main" id="main">
+    <!-- =========================
+         TRACKING SECTION
+         ========================= -->
+    <section class="section" id="track" aria-labelledby="trackTitle">
+      <div class="container">
+        <header class="section__header">
+          <h1 class="section__title" id="trackTitle">Track Your Application</h1>
+          <p class="section__subtitle">
+            Enter your application number to view real-time status and progress updates
+          </p>
+          <button class="btn btn--ghost btn--small audioBtn" type="button" data-audio-target="#track" aria-label="Play audio for tracking section">
+            <span class="icon" aria-hidden="true"></span>
+            <span class="audioBtn__text">Play audio</span>
+          </button>
+        </header>
+
+        <div class="grid grid--track">
+          <!-- Tracking input -->
+          <article class="panel glass">
+            <header class="panel__header">
+              <h3 class="panel__title">Application Tracking</h3>
+              <div class="panel__meta muted">Enter your application number</div>
+            </header>
+
+            <form class="form" id="trackingForm" action="track.php" method="get" aria-label="Application tracking form">
+              <div class="form__field">
+                <label class="label" for="applicationNumber">Application Number</label>
+                <div class="inputGroup">
+                  <input
+                    class="input"
+                    type="text"
+                    id="applicationNumber"
+                    name="application_number"
+                    placeholder="e.g., NPATS-20260407-A1B2C3"
+                    autocomplete="off"
+                    inputmode="latin"
+                    aria-describedby="applicationNumberHelp"
+                    required
+                  />
+                  <button class="btn btn--primary btn--glow" type="submit" id="trackNowBtn" aria-label="Track application now">Track Now</button>
+                </div>
+                <div class="help muted" id="applicationNumberHelp">
+                  This number was sent to your email after application submission
+                </div>
+              </div>
+
+              <div class="chips" role="list" aria-label="Quick examples">
+                <button class="chip" type="button" data-fill="NPATS-20260407-A1B2C3">Use sample A</button>
+                <button class="chip" type="button" data-fill="NPATS-20260407-9X8Y7Z">Use sample B</button>
+                <button class="chip" type="button" data-fill="NPATS-20260407-Q2W3E4">Use sample C</button>
+              </div>
+            </form>
+
+            <footer class="panel__footer">
+              <div class="notice notice--info">
+                <span class="notice__icon" aria-hidden="true"></span>
+                <span class="notice__text">For privacy, tracking only reveals stage information - no sensitive identity details.</span>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Sample results table -->
+          <article class="panel glass" id="trackingResults" hidden>
+            <header class="panel__header">
+              <h3 class="panel__title">Application Status</h3>
+              <div class="panel__meta mono" id="trackingResultMeta">NPATS-20260407-A1B2C3</div>
+            </header>
+
+            <div class="tableWrap" role="region" aria-label="Tracking results table" tabindex="0">
+              <table class="table" id="trackingTable">
+                <caption class="sr-only">Stage, status, and date for your application</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Stage</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Date</th>
+                  </tr>
+                </thead>
+                <tbody id="trackingTableBody">
+                  <!-- Results will be populated here -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Timeline preview -->
+            <div class="timeline" aria-label="Status timeline visualization" id="trackingTimeline">
+              <!-- Timeline will be populated here -->
+            </div>
+
+            <footer class="panel__footer">
+              <div class="tracking-actions">
+                <button class="btn btn--ghost btn--small" type="button" id="refreshTracking" aria-label="Refresh tracking status">
+                  Refresh Status
+                </button>
+                <button class="btn btn--ghost btn--small" type="button" id="downloadReport" aria-label="Download status report">
+                  Download Report
+                </button>
+              </div>
+              <div class="panel__hint muted">Last updated: <time id="lastUpdated">--</time></div>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Additional Information -->
+        <article class="panel glass panel--span2" aria-label="Tracking information">
+          <header class="panel__header">
+            <h3 class="panel__title">Understanding Your Application Status</h3>
+            <div class="panel__meta mono">Stage explanations</div>
+          </header>
+
+          <div class="stage-explanations" role="list">
+            <div class="stage-item" role="listitem">
+              <div class="stage-item__header">
+                <div class="stage-item__title">Application Submitted</div>
+                <div class="stage-item__status badge badge--success">Completed</div>
+              </div>
+              <div class="stage-item__description muted">
+                Your application has been received and recorded in our system. You should have received an application number via email.
+              </div>
+            </div>
+
+            <div class="stage-item" role="listitem">
+              <div class="stage-item__header">
+                <div class="stage-item__title">Document Verification</div>
+                <div class="stage-item__status badge badge--info">In Progress</div>
+              </div>
+              <div class="stage-item__description muted">
+                Our officers are reviewing your submitted documents for completeness and authenticity. This typically takes 2-3 business days.
+              </div>
+            </div>
+
+            <div class="stage-item" role="listitem">
+              <div class="stage-item__header">
+                <div class="stage-item__title">Biometric Capture</div>
+                <div class="stage-item__status badge badge--muted">Pending</div>
+              </div>
+              <div class="stage-item__description muted">
+                You'll be notified to visit a passport office for fingerprint and photograph capture if required for your application type.
+              </div>
+            </div>
+
+            <div class="stage-item" role="listitem">
+              <div class="stage-item__header">
+                <div class="stage-item__title">Background Check</div>
+                <div class="stage-item__status badge badge--muted">Pending</div>
+              </div>
+              <div class="stage-item__description muted">
+                Security verification process to ensure eligibility for passport issuance. This is conducted by authorized security agencies.
+              </div>
+            </div>
+
+            <div class="stage-item" role="listitem">
+              <div class="stage-item__header">
+                <div class="stage-item__title">Passport Printing</div>
+                <div class="stage-item__status badge badge--muted">Pending</div>
+              </div>
+              <div class="stage-item__description muted">
+                Your passport is being printed with your verified information and security features. This takes 1-2 business days.
+              </div>
+            </div>
+
+            <div class="stage-item" role="listitem">
+              <div class="stage-item__header">
+                <div class="stage-item__title">Ready for Collection</div>
+                <div class="stage-item__status badge badge--muted">Pending</div>
+              </div>
+              <div class="stage-item__description muted">
+                Your passport is ready for collection. You'll receive collection instructions via email and SMS.
+              </div>
+            </div>
+
+            <div class="stage-item" role="listitem">
+              <div class="stage-item__header">
+                <div class="stage-item__title">Passport Released</div>
+                <div class="stage-item__status badge badge--muted">Pending</div>
+              </div>
+              <div class="stage-item__description muted">
+                Passport has been collected and the application is complete. Thank you for using NPATS.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Contact Support -->
+        <article class="panel glass" aria-label="Contact support">
+          <header class="panel__header">
+            <h3 class="panel__title">Need Help?</h3>
+            <div class="panel__meta muted">Support options</div>
+          </header>
+
+          <div class="support-options">
+            <div class="support-option">
+              <div class="support-option__icon" aria-hidden="true"></div>
+              <div class="support-option__content">
+                <div class="support-option__title">Email Support</div>
+                <div class="support-option__text muted">support@npats.gov.example</div>
+                <div class="support-option__description">Response within 24 hours</div>
+              </div>
+            </div>
+
+            <div class="support-option">
+              <div class="support-option__icon" aria-hidden="true"></div>
+              <div class="support-option__content">
+                <div class="support-option__title">Phone Support</div>
+                <div class="support-option__text muted">+233 000 000 000</div>
+                <div class="support-option__description">Mon-Fri, 8:00 AM - 5:00 PM</div>
+              </div>
+            </div>
+
+            <div class="support-option">
+              <div class="support-option__icon" aria-hidden="true"></div>
+              <div class="support-option__content">
+                <div class="support-option__title">Visit Office</div>
+                <div class="support-option__text muted">National Passport Office</div>
+                <div class="support-option__description">Walk-in support available</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================
+         ADVANCED TRACKING & VISUALIZATION SECTION
+         ========================= -->
+    <section class="section" id="tracking-viz" aria-labelledby="trackingVizTitle">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="trackingVizTitle">Advanced Tracking & Visualization</h2>
+          <p class="section__subtitle">
+            Real-time geo-intelligence, heatmaps, and interactive timelines for complete visibility.
+          </p>
+          <button class="btn btn--ghost btn--small audioBtn" type="button" data-audio-target="#tracking-viz" aria-label="Play audio for tracking section">
+            <span class="icon" aria-hidden="true">-</span>
+            <span class="audioBtn__text">Play audio</span>
+          </button>
+        </header>
+
+        <div class="grid grid--features" role="list">
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">Geo-Intelligence Maps</h3>
+            <p class="card__text">
+              Live district distribution with real-time processing centers and capacity visualization.
+            </p>
+            <div class="card__meta mono">Maps: Mapbox + D3.js</div>
+          </article>
+
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">Heatmaps & Analytics</h3>
+            <p class="card__text">
+              Advanced analytics showing processing bottlenecks and optimization opportunities.
+            </p>
+            <div class="card__meta mono">Analytics: TensorFlow.js</div>
+          </article>
+
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">Interactive Timelines</h3>
+            <p class="card__text">
+              Animated, zoomable timelines with predictive ETA and milestone celebrations.
+            </p>
+            <div class="card__meta mono">Timeline: GSAP + Canvas</div>
+          </article>
+
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">Real-time Monitoring</h3>
+            <p class="card__text">
+              Live system health monitoring with instant alerts and automated failover.
+            </p>
+            <div class="card__meta mono">Monitor: Prometheus + Grafana</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       FOOTER
+       ========================= -->
+  <footer class="footer" aria-label="Footer">
+    <div class="container footer__container glass">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__logo" aria-hidden="true">NPATS</div>
+          <p class="footer__text muted">
+            Real-time passport application tracking and status updates
+          </p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer links">
+          <a class="footer__link" href="index.html">Home</a>
+          <a class="footer__link" href="#privacy">Privacy</a>
+          <a class="footer__link" href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="muted">© <span id="year">2026</span> NPATS. All rights reserved.</span>
+        <a class="footer__link muted" href="index.html#top">Back to home</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js" defer></script>
+</body>
+</html>

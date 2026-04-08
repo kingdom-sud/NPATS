@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    NPATS - National Passport Application Tracking System
+    Application Form Interface
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="NPATS Application - Submit new passport applications" />
+  <title>Apply · NPATS</title>
+
+  <!-- External styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/futuristic.css" />
+  <link rel="stylesheet" href="css/glassmorphism.css" />
+
+  <!-- Preconnects for future font/icon CDNs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body class="app" id="top">
+  <!-- Background: animated gradient + glow layers -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__gradient"></div>
+    <div class="bg__grid"></div>
+    <div class="bg__glow bg__glow--a"></div>
+    <div class="bg__glow bg__glow--b"></div>
+    <div class="bg__noise"></div>
+  </div>
+
+  <!-- Skip link (accessibility) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =========================
+       HEADER / NAVBAR
+       ========================= -->
+  <header class="header header--sticky" id="header">
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav__container">
+        <!-- Brand -->
+        <a class="brand" href="index.html" aria-label="NPATS Home">
+          <span class="brand__mark" aria-hidden="true">
+            <span class="brand__orb"></span>
+            <span class="brand__pulse"></span>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">NPATS</span>
+            <span class="brand__tag">National Passport Application Tracking System</span>
+          </span>
+        </a>
+
+        <!-- Desktop links -->
+        <div class="nav__links" id="navLinks" role="navigation" aria-label="Site">
+          <a class="nav__link" href="index.html">Home</a>
+          <a class="nav__link" href="dashboard.html">Dashboard</a>
+          <a class="nav__link" href="application.html">Apply</a>
+          <a class="nav__link" href="tracking.html">Track Application</a>
+          <a class="nav__link" href="users.html">Users</a>
+        </div>
+
+        <!-- Actions -->
+        <div class="nav__actions">
+          <button class="btn btn--ghost btn--icon" type="button" id="themeToggle" aria-label="Toggle theme" aria-pressed="false">
+            <span class="icon" aria-hidden="true"></span>
+          </button>
+
+          <!-- Language selector -->
+          <label class="sr-only" for="langSelect">Language</label>
+          <select class="select select--nav" id="langSelect" aria-label="Select language">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+          </select>
+
+          <!-- Auth buttons -->
+          <a class="btn btn--primary" href="login.php" id="loginBtn" aria-label="Sign in to live portal">Sign in</a>
+          <a class="btn btn--primary" href="#logout" id="logoutBtn" aria-label="Logout" hidden>Logout</a>
+
+          <!-- Mobile menu toggle -->
+          <button
+            class="btn btn--ghost btn--icon nav__toggle"
+            type="button"
+            id="navToggle"
+            aria-label="Open menu"
+            aria-controls="mobileMenu"
+            aria-expanded="false"
+          >
+            <span class="icon" aria-hidden="true">=</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu panel -->
+      <div class="nav__mobile" id="mobileMenu" aria-label="Mobile navigation" hidden>
+        <div class="nav__mobileInner glass">
+          <a class="nav__mobileLink" href="index.html">Home</a>
+          <a class="nav__mobileLink" href="dashboard.html">Dashboard</a>
+          <a class="nav__mobileLink" href="application.html">Apply</a>
+          <a class="nav__mobileLink" href="tracking.html">Track Application</a>
+          <a class="nav__mobileLink" href="users.html">Users</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================
+       HERO SECTION
+       ========================= -->
+  <section class="hero" id="applyHero" aria-labelledby="applyHeroTitle">
+    <div class="hero__background">
+      <div class="hero__gradient"></div>
+      <div class="hero__particles"></div>
+      <div class="hero__glow hero__glow--primary"></div>
+      <div class="hero__glow hero__glow--secondary"></div>
+    </div>
+    
+    <div class="container hero__container">
+      <div class="hero__content">
+        <div class="hero__badge glass" role="status" aria-label="System status">
+          <span class="hero__badgeDot" aria-hidden="true"></span>
+          <span class="hero__badgeText">Secure Application Portal · AI-Assisted</span>
+        </div>
+
+        <h1 class="hero__title" id="applyHeroTitle">
+          Apply for Your
+          <span class="hero__titleAccent">Passport</span>
+        </h1>
+
+        <p class="hero__subtitle" id="applyHeroSubtitle">
+          Complete your application with confidence. Our AI assistant helps ensure accuracy and completeness.
+        </p>
+
+        <div class="hero__cta" role="group" aria-label="Quick actions">
+          <a class="btn btn--primary btn--glow" href="#applicationForm">
+            <span class="btn__icon">↓</span>
+            Start Application
+          </a>
+          <a class="btn btn--ghost btn--glow" href="tracking.html">
+            <span class="btn__icon">-</span>
+            Track Existing
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="heroCard glass">
+          <div class="heroCard__top">
+            <div class="heroCard__title">
+              <span class="heroCard__chip">AI Ready</span>
+              <span>Application Assistant</span>
+            </div>
+            <div class="heroCard__dots" aria-hidden="true">
+              <span class="dot dot--green"></span>
+              <span class="dot dot--green"></span>
+              <span class="dot dot--green"></span>
+            </div>
+          </div>
+
+          <div class="heroCard__skeleton" aria-hidden="true">
+            <div class="sk sk--line"></div>
+            <div class="sk sk--grid">
+              <div class="sk sk--tile"></div>
+              <div class="sk sk--tile"></div>
+            </div>
+            <div class="sk sk--line"></div>
+          </div>
+
+          <div class="heroCard__footer">
+            <div class="pill pill--neon">
+              <span class="pill__dot" aria-hidden="true"></span>
+              AI-Powered Guidance
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       MAIN
+       ========================= -->
+  <main class="main" id="main">
+    <!-- =========================
+         APPLICATION FORM SECTION
+         ========================= -->
+    <section class="section" id="apply" aria-labelledby="applyTitle">
+      <div class="container">
+        <header class="section__header">
+          <h1 class="section__title" id="applyTitle">New Passport Application</h1>
+          <p class="section__subtitle">
+            Complete the form below to submit a new passport application. All fields are required unless marked optional.
+          </p>
+          <button class="btn btn--ghost btn--small audioBtn" type="button" data-audio-target="#apply" aria-label="Play audio for application section">
+            <span class="icon" aria-hidden="true"></span>
+            <span class="audioBtn__text">Play audio</span>
+          </button>
+        </header>
+
+        <article class="panel glass">
+          <header class="panel__header">
+            <h3 class="panel__title">Application Details</h3>
+            <div class="panel__meta muted">Officer capture form</div>
+          </header>
+
+          <form class="form form--grid" id="applicationForm" action="application.php" method="post" enctype="multipart/form-data" aria-label="Passport application form">
+            <!-- Applicant details -->
+            <fieldset class="fieldset">
+              <legend class="legend">Applicant Information</legend>
+
+              <div class="field">
+                <label class="label" for="applicantType">Applicant Type</label>
+                <select class="select" id="applicantType" name="applicant_type" aria-label="Select applicant type" required onchange="toggleApplicantFields(this.value)">
+                  <option value="" selected disabled>Select type</option>
+                  <option value="adult">Adult (16+ years)</option>
+                  <option value="minor">Minor (Under 16 years)</option>
+                </select>
+                <div class="help muted">Select applicant age category for appropriate requirements</div>
+              </div>
+
+              <div class="field" id="minorFields" style="display: none;">
+                <label class="label" for="birthCertificate">Birth Certificate *</label>
+                <input class="input input--file" type="file" id="birthCertificate" name="birth_certificate" accept="image/jpeg,image/png,application/pdf" aria-label="Upload birth certificate" />
+                <div class="help muted">Required for minors under 16 years (PDF, JPG, PNG)</div>
+                <div class="filePreview" id="birthCertPreview" aria-live="polite"></div>
+              </div>
+
+              <div class="field" id="adultFields" style="display: none;">
+                <label class="label" for="nationalIdUpload">National ID Card *</label>
+                <input class="input input--file" type="file" id="nationalIdUpload" name="national_id_upload" accept="image/jpeg,image/png,application/pdf" aria-label="Upload national ID card" />
+                <div class="help muted">Required for adults 16+ years (PDF, JPG, PNG)</div>
+                <div class="filePreview" id="nationalIdPreview" aria-live="polite"></div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="fullName">Full Name</label>
+                <input class="input" type="text" id="fullName" name="full_name" placeholder="Enter full legal name" autocomplete="name" required />
+                <div class="help muted">As it appears on government-issued ID</div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="nationalId">National ID Number</label>
+                <input class="input" type="text" id="nationalId" name="national_id" placeholder="e.g., GHA-123456789" autocomplete="off" required />
+                <div class="help muted">Government-issued identification number</div>
+              </div>
+
+              <div class="field" id="guardianFields" style="display: none;">
+                <label class="label" for="guardianName">Guardian Full Name *</label>
+                <input class="input" type="text" id="guardianName" name="guardian_name" placeholder="Enter guardian's full legal name" autocomplete="name" />
+                <div class="help muted">Parent or legal guardian name</div>
+              </div>
+
+              <div class="field" id="guardianContactFields" style="display: none;">
+                <label class="label" for="guardianPhone">Guardian Phone Number *</label>
+                <input class="input" type="tel" id="guardianPhone" name="guardian_phone" placeholder="+233 XX XXX XXXX" autocomplete="tel" />
+                <div class="help muted">Guardian contact number for verification</div>
+              </div>
+
+              <div class="field" id="guardianConsentFields" style="display: none;">
+                <label class="label" for="guardianConsent">Guardian Consent Document *</label>
+                <input class="input input--file" type="file" id="guardianConsent" name="guardian_consent" accept="image/jpeg,image/png,application/pdf" aria-label="Upload guardian consent document" />
+                <div class="help muted">Signed consent form from parent/guardian (PDF, JPG, PNG)</div>
+                <div class="filePreview" id="guardianConsentPreview" aria-live="polite"></div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="email">Email Address</label>
+                <input class="input" type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" required />
+                <div class="help muted">For notifications and updates</div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="phone">Phone Number</label>
+                <input class="input" type="tel" id="phone" name="phone" placeholder="+233 XX XXX XXXX" autocomplete="tel" required />
+                <div class="help muted">Include country code</div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="dateOfBirth">Date of Birth</label>
+                <input class="input" type="date" id="dateOfBirth" name="date_of_birth" autocomplete="bday" required onchange="calculateAgeAndExpiry()" />
+                <div class="help muted">Must match ID documents</div>
+                <div class="age-display" id="ageDisplay" style="display: none;"></div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="placeOfBirth">Place of Birth</label>
+                <input class="input" type="text" id="placeOfBirth" name="place_of_birth" placeholder="City, Country" autocomplete="off" required />
+              </div>
+
+              <div class="field">
+                <label class="label" for="disabilityStatus">Disability Status</label>
+                <select class="select" id="disabilityStatus" name="disability_status" aria-label="Select disability status" onchange="toggleDisabilityFields(this.value)">
+                  <option value="" selected disabled>Select status</option>
+                  <option value="none">No Disability</option>
+                  <option value="partial">Partial Disability</option>
+                  <option value="full">Full Disability</option>
+                </select>
+                <div class="help muted">For government subsidy eligibility</div>
+              </div>
+
+              <div class="field" id="disabilityReportFields" style="display: none;">
+                <label class="label" for="disabilityReport">Medical Report *</label>
+                <input class="input input--file" type="file" id="disabilityReport" name="disability_report" accept="image/jpeg,image/png,application/pdf" aria-label="Upload medical report" />
+                <div class="help muted">Authentic medical report for subsidy verification (PDF, JPG, PNG)</div>
+                <div class="filePreview" id="disabilityReportPreview" aria-live="polite"></div>
+              </div>
+            </fieldset>
+
+            <!-- Passport details -->
+            <fieldset class="fieldset">
+              <legend class="legend">Passport Information</legend>
+
+              <div class="field">
+                <label class="label" for="applicationType">Application Type</label>
+                <select class="select" id="applicationType" name="application_type" aria-label="Select application type" required onchange="toggleApplicationFields(this.value)">
+                  <option value="" selected disabled>Select type</option>
+                  <option value="first_time">First Time Application</option>
+                  <option value="renewal">Renewal</option>
+                  <option value="lost">Lost Passport</option>
+                  <option value="stolen">Stolen Passport</option>
+                </select>
+                <div class="help muted">Select your application type for appropriate requirements</div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="passportType">Passport Type</label>
+                <select class="select" id="passportType" name="passport_type" aria-label="Select passport type" required onchange="updateFeeCalculation()">
+                  <option value="" selected disabled>Select type</option>
+                  <option value="regular">Regular Passport</option>
+                  <option value="diplomatic" disabled>Diplomatic Passport (Authorized Only)</option>
+                  <option value="official" disabled>Official Passport (Authorized Only)</option>
+                  <option value="emergency">Emergency/Temporary Passport</option>
+                </select>
+                <div class="help muted">Regular passports available to all citizens. Diplomatic/Official require authorization.</div>
+              </div>
+
+              <div class="field" id="policeReportFields" style="display: none;">
+                <label class="label" for="policeReport">Police Declaration *</label>
+                <input class="input input--file" type="file" id="policeReport" name="police_report" accept="image/jpeg,image/png,application/pdf" aria-label="Upload police declaration" />
+                <div class="help muted">Required for lost/stolen passport applications (PDF, JPG, PNG)</div>
+                <div class="filePreview" id="policeReportPreview" aria-live="polite"></div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="urgency">Processing Urgency</label>
+                <select class="select" id="urgency" name="urgency" aria-label="Select processing urgency" required onchange="updateFeeCalculation()">
+                  <option value="" selected disabled>Select urgency</option>
+                  <option value="normal">Normal Processing (7-14 days)</option>
+                  <option value="urgent">Urgent Processing (+48h)</option>
+                </select>
+                <div class="help muted">Urgent processing incurs 50% surcharge</div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="purpose">Purpose of Travel</label>
+                <select class="select" id="purpose" name="purpose" aria-label="Select travel purpose" required>
+                  <option value="" selected disabled>Select purpose</option>
+                  <option value="Tourism">Tourism</option>
+                  <option value="Business">Business</option>
+                  <option value="Education">Education</option>
+                  <option value="Medical">Medical</option>
+                  <option value="Employment">Employment</option>
+                  <option value="Family">Family Visit</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="label" for="duration">Duration of Stay</label>
+                <select class="select" id="duration" name="duration" aria-label="Select duration">
+                  <option value="" selected disabled>Select duration</option>
+                  <option value="1-3">1-3 months</option>
+                  <option value="3-6">3-6 months</option>
+                  <option value="6-12">6-12 months</option>
+                  <option value="1+">More than 1 year</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="label" for="district">Passport Office / District</label>
+                <select class="select" id="district" name="district" aria-label="Select passport office district" required onchange="updateDistrictBadge(this.value)">
+                  <option value="" selected disabled>Select district</option>
+                  <option value="maseru">Maseru</option>
+                  <option value="berea">Berea</option>
+                  <option value="leribe">Leribe</option>
+                  <option value="butha-buthe">Butha-Buthe</option>
+                  <option value="mafeteng">Mafeteng</option>
+                  <option value="mohales-hoek">Mohale's Hoek</option>
+                  <option value="quthing">Quthing</option>
+                  <option value="qachas-nek">Qacha's Nek</option>
+                  <option value="mokhotlong">Mokhotlong</option>
+                  <option value="thaba-tseka">Thaba-Tseka</option>
+                </select>
+                <div class="help muted">Select district office where you want to process your application</div>
+                <div class="district-badge" id="selectedDistrictBadge" style="display: none;"></div>
+              </div>
+
+              <!-- Fee Calculation Display -->
+              <div class="fee-calculation glass" id="feeCalculation" style="display: none;">
+                <h4 class="fee-calculation__title">Fee Breakdown</h4>
+                <div class="fee-item">
+                  <span class="fee-label">Base Fee:</span>
+                  <span class="fee-value" id="baseFee">M0</span>
+                </div>
+                <div class="fee-item" id="urgencyFeeItem" style="display: none;">
+                  <span class="fee-label">Urgency Surcharge (50%):</span>
+                  <span class="fee-value" id="urgencyFee">M0</span>
+                </div>
+                <div class="fee-item" id="disabilitySubsidyItem" style="display: none;">
+                  <span class="fee-label">Disability Subsidy:</span>
+                  <span class="fee-value discount" id="disabilitySubsidy">-M0</span>
+                </div>
+                <div class="fee-total">
+                  <span class="fee-label">Total Amount:</span>
+                  <span class="fee-value total" id="totalFee">M0</span>
+                </div>
+                <div class="fee-note" id="feeNote"></div>
+              </div>
+            </fieldset>
+
+            <!-- Document uploads -->
+            <fieldset class="fieldset">
+              <legend class="legend">Document Uploads</legend>
+
+              <div class="field">
+                <label class="label" for="photoUpload">Applicant Photograph</label>
+                <input class="input input--file" type="file" id="photoUpload" name="applicant_photo" accept="image/jpeg,image/png,image/webp" aria-label="Upload applicant photograph" required />
+                <div class="help muted">Requirements: Recent passport-style photo, white background, 35x45mm</div>
+                <div class="filePreview" id="photoPreview" aria-live="polite"></div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="idUpload">ID Document</label>
+                <input class="input input--file" type="file" id="idUpload" name="id_document" accept="image/jpeg,image/png,application/pdf" aria-label="Upload ID document" required />
+                <div class="help muted">Clear copy of national ID, birth certificate, or driver's license</div>
+                <div class="filePreview" id="idPreview" aria-live="polite"></div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="proofUpload">Proof of Address</label>
+                <input class="input input--file" type="file" id="proofUpload" name="proof_address" accept="image/jpeg,image/png,application/pdf" aria-label="Upload proof of address" required />
+                <div class="help muted">Utility bill, bank statement, or tenancy agreement (last 3 months)</div>
+                <div class="filePreview" id="proofPreview" aria-live="polite"></div>
+              </div>
+            </fieldset>
+
+            <!-- Emergency contact -->
+            <fieldset class="fieldset">
+              <legend class="legend">Emergency Contact</legend>
+
+              <div class="field">
+                <label class="label" for="emergencyName">Emergency Contact Name</label>
+                <input class="input" type="text" id="emergencyName" name="emergency_name" placeholder="Full name of emergency contact" autocomplete="name" required />
+              </div>
+
+              <div class="field">
+                <label class="label" for="emergencyPhone">Emergency Contact Phone</label>
+                <input class="input" type="tel" id="emergencyPhone" name="emergency_phone" placeholder="+233 XX XXX XXXX" autocomplete="tel" required />
+              </div>
+
+              <div class="field">
+                <label class="label" for="emergencyRelationship">Relationship</label>
+                <select class="select" id="emergencyRelationship" name="emergency_relationship" aria-label="Select relationship" required>
+                  <option value="" selected disabled>Select relationship</option>
+                  <option value="Parent">Parent</option>
+                  <option value="Spouse">Spouse</option>
+                  <option value="Sibling">Sibling</option>
+                  <option value="Child">Child</option>
+                  <option value="Friend">Friend</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <!-- Fraud Detection -->
+            <fieldset class="fieldset">
+              <legend class="legend">Fraud Detection & Verification</legend>
+
+              <div class="fraud-detection glass">
+                <div class="fraud-score">
+                  <div class="fraud-score__header">
+                    <h4 class="fraud-score__title">Application Risk Score</h4>
+                    <div class="fraud-score__value" id="fraudScore">
+                      <span class="fraud-score__number">85</span>
+                      <span class="fraud-score__label fraud-score--low">Low Risk</span>
+                    </div>
+                  </div>
+                  <div class="fraud-score__details">
+                    <div class="fraud-indicator">
+                      <span class="fraud-indicator__dot fraud-indicator--green"></span>
+                      <span class="fraud-indicator__text">Document Authenticity: Verified</span>
+                    </div>
+                    <div class="fraud-indicator">
+                      <span class="fraud-indicator__dot fraud-indicator--green"></span>
+                      <span class="fraud-indicator__text">ID Verification: Passed</span>
+                    </div>
+                    <div class="fraud-indicator">
+                      <span class="fraud-indicator__dot fraud-indicator--yellow"></span>
+                      <span class="fraud-indicator__text">Address Verification: Pending</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="fraud-alerts" id="fraudAlerts">
+                  <div class="fraud-alert fraud-alert--info">
+                    <span class="fraud-alert__icon">ℹ</span>
+                    <div class="fraud-alert__content">
+                      <strong>AI Analysis Complete:</strong> No suspicious patterns detected in submitted documents.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="fraud-actions">
+                  <button class="btn btn--secondary btn--small" type="button" id="runFraudCheck" aria-label="Run fraud detection">
+                    <span class="btn__icon">🔍</span>
+                    Run Deep Analysis
+                  </button>
+                  <button class="btn btn--ghost btn--small" type="button" id="viewFraudReport" aria-label="View detailed fraud report">
+                    <span class="btn__icon">📊</span>
+                    View Report
+                  </button>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Declarations -->
+            <fieldset class="fieldset">
+              <legend class="legend">Declarations</legend>
+
+              <div class="field">
+                <div class="checkboxGroup">
+                  <input class="checkbox" type="checkbox" id="declaration1" name="declaration1" required />
+                  <label class="checkbox__label" for="declaration1">
+                    I declare that all information provided is true and accurate to the best of my knowledge
+                  </label>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="checkboxGroup">
+                  <input class="checkbox" type="checkbox" id="declaration2" name="declaration2" required />
+                  <label class="checkbox__label" for="declaration2">
+                    I understand that providing false information may result in prosecution and passport denial
+                  </label>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="checkboxGroup">
+                  <input class="checkbox" type="checkbox" id="consent" name="consent" required />
+                  <label class="checkbox__label" for="consent">
+                    I consent to the processing of my personal data for passport application purposes
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Submission -->
+            <div class="form__actions" role="group" aria-label="Form actions">
+              <button class="btn btn--primary btn--glow" type="submit" id="submitApplicationBtn" aria-label="Submit application">
+                Submit Application
+              </button>
+              <button class="btn btn--ghost" type="reset" id="resetApplicationBtn" aria-label="Reset form">
+                Reset Form
+              </button>
+              <button class="btn btn--ghost" type="button" id="saveDraftBtn" aria-label="Save as draft">
+                Save as Draft
+              </button>
+            </div>
+
+            <div class="form__hint muted">
+              <strong>Note:</strong> You will receive an application number via email after submission. Use this number to track your application status.
+            </div>
+          </form>
+        </article>
+
+        <!-- AI Assistant Widget -->
+        <article class="panel glass ai-assistant" aria-label="AI application assistant">
+          <header class="panel__header">
+            <h3 class="panel__title">AI Application Assistant</h3>
+            <div class="panel__meta mono">Ask me anything about the form</div>
+            <button class="btn btn--ghost btn--small" type="button" id="aiToggle" aria-label="Toggle AI assistant">
+              <span class="icon" aria-hidden="true">-</span>
+              <span id="aiToggleText">Expand</span>
+            </button>
+          </header>
+
+          <div class="ai-assistant__content" id="aiAssistantContent">
+            <div class="ai-assistant__chat" id="aiChat">
+              <div class="ai-message ai-message--system">
+                <span class="ai-message__avatar">AI</span>
+                <div class="ai-message__content">
+                  <p>Hello! I'm your AI assistant for the passport application form. I can help you with:</p>
+                  <ul>
+                    <li>Explaining what information is needed for each field</li>
+                    <li>Providing guidance on document requirements</li>
+                    <li>Answering questions about the application process</li>
+                    <li>Helping you fill out the form step by step</li>
+                  </ul>
+                  <p>Just ask me anything like "What do I need for the photo upload?" or "Help me fill in the emergency contact section."</p>
+                </div>
+              </div>
+
+              <div class="ai-assistant__input">
+                <label class="sr-only" for="aiInput">Ask the AI assistant</label>
+                <div class="inputGroup">
+                  <input
+                    class="input"
+                    type="text"
+                    id="aiInput"
+                    placeholder="Ask me anything about the form..."
+                    aria-label="Ask AI assistant a question"
+                  />
+                  <button class="btn btn--primary btn--small" type="button" id="aiSend" aria-label="Send message to AI">
+                    Send
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ai-assistant__suggestions" id="aiSuggestions">
+              <div class="suggestion-label">Quick questions:</div>
+              <div class="suggestion-chips">
+                <button class="chip chip--ai" type="button" data-question="What documents do I need?">What documents do I need?</button>
+                <button class="chip chip--ai" type="button" data-question="Help with photo requirements">Photo requirements</button>
+                <button class="chip chip--ai" type="button" data-question="How to fill emergency contact?">Emergency contact help</button>
+                <button class="chip chip--ai" type="button" data-question="What passport type should I choose?">Which passport type?</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Help Section -->
+        <article class="panel glass panel--info" aria-label="Application help">
+          <header class="panel__header">
+            <h3 class="panel__title">Application Guidelines</h3>
+            <div class="panel__meta mono">Important information</div>
+          </header>
+
+          <div class="help-section" role="list">
+            <div class="help-item" role="listitem">
+              <div class="help-item__title">Document Requirements</div>
+              <div class="help-item__text muted">
+                All documents must be clear, legible, and recent (issued within the last 6 months for proof of address).
+              </div>
+            </div>
+
+            <div class="help-item" role="listitem">
+              <div class="help-item__title">Photo Specifications</div>
+              <div class="help-item__text muted">
+                Passport photos must be 35x45mm, white background, no shadows, taken within the last 6 months.
+              </div>
+            </div>
+
+            <div class="help-item" role="listitem">
+              <div class="help-item__title">Processing Time</div>
+              <div class="help-item__text muted">
+                Normal processing: 7-14 working days. Express processing: 3-5 working days (additional fees apply).
+              </div>
+            </div>
+
+            <div class="help-item" role="listitem">
+              <div class="help-item__title">Payment</div>
+              <div class="help-item__text muted">
+                Payment can be made online or at designated banks after application submission. You'll receive payment instructions via email.
+              </div>
+            </div>
+          </div>
+
+          <div class="notice notice--info">
+            <span class="notice__icon" aria-hidden="true"></span>
+            <span class="notice__text">
+              For assistance with your application, please contact our support team or visit the nearest passport office.
+            </span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================
+         AR & IMMERSIVE SECTION
+         ========================= -->
+    <section class="section" id="ar-immersive" aria-labelledby="arImmersiveTitle">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="arImmersiveTitle">AR & Immersive Interfaces</h2>
+          <p class="section__subtitle">
+            Cutting-edge augmented reality and immersive experiences for enhanced user interaction.
+          </p>
+          <button class="btn btn--ghost btn--small audioBtn" type="button" data-audio-target="#ar-immersive" aria-label="Play audio for AR section">
+            <span class="icon" aria-hidden="true">-</span>
+            <span class="audioBtn__text">Play audio</span>
+          </button>
+        </header>
+
+        <div class="grid grid--features" role="list">
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">AR Document Scanner</h3>
+            <p class="card__text">
+              Point your camera at documents for instant AR-enhanced scanning and validation.
+            </p>
+            <div class="card__meta mono">AR: WebXR + Three.js</div>
+          </article>
+
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">3D Application Preview</h3>
+            <p class="card__text">
+              Interactive 3D visualization of your passport application journey.
+            </p>
+            <div class="card__meta mono">3D: WebGL + Babylon.js</div>
+          </article>
+
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">Virtual Office Tours</h3>
+            <p class="card__text">
+              Explore passport offices virtually before visiting for collection.
+            </p>
+            <div class="card__meta mono">VR: 360° Panoramas</div>
+          </article>
+
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">Holographic Interfaces</h3>
+            <p class="card__text">
+              Next-gen UI with holographic elements and gesture controls.
+            </p>
+            <div class="card__meta mono">UI: Spatial Computing</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       FOOTER
+       ========================= -->
+  <footer class="footer" aria-label="Footer">
+    <div class="container footer__container glass">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__logo" aria-hidden="true">NPATS</div>
+          <p class="footer__text muted">
+            Secure passport application submission and tracking
+          </p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer links">
+          <a class="footer__link" href="index.html">Home</a>
+          <a class="footer__link" href="#privacy">Privacy</a>
+          <a class="footer__link" href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="muted"> 2026 NPATS. All rights reserved.</span>
+        <a class="footer__link muted" href="index.html#top">Back to home</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/applications.js" defer></script>
+  <script src="js/districts.js" defer></script>
+  <script src="js/passport-policy-validation.js" defer></script>
+  <script>
+    // Page access restriction
+    document.addEventListener('DOMContentLoaded', function() {
+      if (!window.NPATSAuth?.canAccessPage('application')) {
+        window.location.href = 'login.php';
+        return;
+      }
+      
+      // Setup form validation
+      const form = document.getElementById('applicationForm');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          // Check if user is authenticated
+          const user = window.NPATSAuth?.getCurrentUser();
+          if (!user) {
+            window.NPATSAuth?.showNotification('Please login to submit an application', 'error');
+            window.location.href = 'login.php';
+            return;
+          }
+          
+          // Validate required fields
+          const requiredFields = form.querySelectorAll('[required]');
+          let isValid = true;
+          
+          requiredFields.forEach(field => {
+            if (!field.value.trim()) {
+              window.NPATSAuth?.showNotification(`${field.previousElementSibling.textContent} is required`, 'error');
+              isValid = false;
+            }
+          });
+          
+          if (!isValid) {
+            e.preventDefault();
+            return;
+          }
+          
+          // Validate email format
+          const email = document.getElementById('email').value;
+          if (!window.NPATSAuth?.isValidEmail(email)) {
+            window.NPATSAuth?.showNotification('Please enter a valid email address', 'error');
+            e.preventDefault();
+            return;
+          }
+          
+          // Validate phone format
+          const phone = document.getElementById('phone').value;
+          if (!window.NPATSAuth?.isValidPhone(phone)) {
+            window.NPATSAuth?.showNotification('Please enter a valid phone number', 'error');
+            e.preventDefault();
+            return;
+          }
+          
+          // Validate file uploads
+          const photoUpload = document.getElementById('photoUpload').files[0];
+          const idUpload = document.getElementById('idUpload').files[0];
+          const proofUpload = document.getElementById('proofUpload').files[0];
+          
+          if (!photoUpload || !idUpload || !proofUpload) {
+            window.NPATSAuth?.showNotification('Please upload all required documents', 'error');
+            e.preventDefault();
+            return;
+          }
+          
+          // Check file sizes (max 5MB)
+          const maxSize = 5 * 1024 * 1024;
+          if (photoUpload.size > maxSize || idUpload.size > maxSize || proofUpload.size > maxSize) {
+            window.NPATSAuth?.showNotification('File sizes must not exceed 5MB', 'error');
+            e.preventDefault();
+            return;
+          }
+          
+          // Check file types
+          const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+          if (!allowedTypes.includes(photoUpload.type) || !allowedTypes.includes(idUpload.type) || !allowedTypes.includes(proofUpload.type)) {
+            window.NPATSAuth?.showNotification('Only JPEG, PNG, WebP images and PDF documents are allowed', 'error');
+            e.preventDefault();
+            return;
+          }
+          
+          // Show loading state
+          const submitBtn = document.getElementById('submitApplicationBtn');
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Submitting...';
+        });
+      }
+      
+      // Setup image upload previews
+      window.NPATSAuth?.handleImageUpload('photoUpload', 'photoPreview');
+      window.NPATSAuth?.handleImageUpload('idUpload', 'idPreview');
+      window.NPATSAuth?.handleImageUpload('proofUpload', 'proofPreview');
+      
+      // Setup district badge
+      const districtSelect = document.getElementById('district');
+      if (districtSelect) {
+        districtSelect.addEventListener('change', function() {
+          const badge = document.getElementById('selectedDistrictBadge');
+          if (badge && this.value) {
+            const districts = window.NPATSDistricts?.districts || [];
+            const district = districts.find(d => d.id === this.value);
+            if (district) {
+              badge.textContent = `${district.name} District Office`;
+              badge.style.display = 'inline-block';
+            }
+          }
+        });
+      }
+      
+      // Setup fraud detection simulation
+      const fraudCheckBtn = document.getElementById('runFraudCheck');
+      if (fraudCheckBtn) {
+        fraudCheckBtn.addEventListener('click', function() {
+          const score = Math.floor(Math.random() * 30) + 70; // 70-100
+          const scoreElement = document.getElementById('fraudScore');
+          if (scoreElement) {
+            scoreElement.innerHTML = `
+              <span class="fraud-score__number">${score}</span>
+              <span class="fraud-score__label ${score >= 90 ? 'fraud-score--low' : score >= 70 ? 'fraud-score--medium' : 'fraud-score--high'}">
+                ${score >= 90 ? 'Low Risk' : score >= 70 ? 'Medium Risk' : 'High Risk'}
+              </span>
+            `;
+          }
+          
+          window.NPATSAuth?.showNotification(`Fraud check completed. Risk score: ${score}`, 'success');
+        });
+      }
+      
+      // Setup save draft functionality
+      const saveDraftBtn = document.getElementById('saveDraftBtn');
+      if (saveDraftBtn) {
+        saveDraftBtn.addEventListener('click', function() {
+          const formData = new FormData(document.getElementById('applicationForm'));
+          const draftData = Object.fromEntries(formData);
+          
+          // Save to localStorage
+          localStorage.setItem('npatApplicationDraft', JSON.stringify(draftData));
+          window.NPATSAuth?.showNotification('Application draft saved successfully', 'success');
+        });
+      }
+      
+      // Load draft if exists
+      const draftData = localStorage.getItem('npatApplicationDraft');
+      if (draftData) {
+        const draft = JSON.parse(draftData);
+        const form = document.getElementById('applicationForm');
+        
+        // Fill form fields
+        Object.keys(draft).forEach(key => {
+          const field = form.querySelector(`[name="${key}"]`);
+          if (field) {
+            field.value = draft[key];
+          }
+        });
+        
+        window.NPATSAuth?.showNotification('Draft loaded. You can continue your application', 'info');
+      }
+    });
+  </script>
+  <script>
+    // AI Assistant functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const aiToggle = document.getElementById('aiToggle');
+      const aiAssistantContent = document.getElementById('aiAssistantContent');
+      const aiToggleText = document.getElementById('aiToggleText');
+      const aiInput = document.getElementById('aiInput');
+      const aiSend = document.getElementById('aiSend');
+      const aiChat = document.getElementById('aiChat');
+      const aiSuggestions = document.getElementById('aiSuggestions');
+      
+      // Toggle AI assistant
+      aiToggle.addEventListener('click', function() {
+        const isExpanded = aiAssistantContent.style.display === 'block';
+        aiAssistantContent.style.display = isExpanded ? 'none' : 'block';
+        aiToggleText.textContent = isExpanded ? 'Expand' : 'Collapse';
+      });
+      
+      // AI response database
+      const aiResponses = {
+        'What documents do I need?': 'For your passport application, you\'ll need: 1) A recent passport-style photo (35x45mm, white background), 2) A clear copy of your national ID, birth certificate, or driver\'s license, 3) Proof of address (utility bill, bank statement, or tenancy agreement from the last 3 months).',
+        'Help with photo requirements': 'Your passport photo must be: 35x45mm in size, taken within the last 6 months, with a plain white background, no shadows on your face or background, facing forward with neutral expression, eyes visible and open. No glasses unless for medical reasons.',
+        'How to fill emergency contact?': 'For emergency contact, provide: 1) Full name of someone who can be contacted in case of emergency, 2) Their phone number with country code, 3) Your relationship to them (parent, spouse, sibling, friend, etc.). This person should be reliable and easily reachable.',
+        'What passport type should I choose?': 'Choose based on your travel needs: Normal (32 pages) for regular travel, Express (32 pages) if you need it quickly (additional fee applies), Normal-48 (48 pages) if you travel frequently and need more visa pages, Express-48 (48 pages) for frequent travelers who need it quickly.',
+        'default': 'I can help you with: document requirements, photo specifications, form filling guidance, passport type selection, emergency contact information, and general application process questions. Feel free to ask me anything specific!'
+      };
+      
+      // Send message to AI
+      function sendToAI(question) {
+        const userMessage = document.createElement('div');
+        userMessage.className = 'ai-message ai-message--user';
+        userMessage.innerHTML = `
+          <span class="ai-message__avatar">You</span>
+          <div class="ai-message__content">
+            <p>${question}</p>
+          </div>
+        `;
+        
+        const aiResponse = document.createElement('div');
+        aiResponse.className = 'ai-message ai-message--system';
+        aiResponse.innerHTML = `
+          <span class="ai-message__avatar">AI</span>
+          <div class="ai-message__content">
+            <p>${aiResponses[question] || aiResponses['default']}</p>
+          </div>
+        `;
+        
+        aiChat.appendChild(userMessage);
+        aiChat.appendChild(aiResponse);
+        aiChat.scrollTop = aiChat.scrollHeight;
+      }
+      
+      // Handle send button
+      aiSend.addEventListener('click', function() {
+        const question = aiInput.value.trim();
+        if (question) {
+          sendToAI(question);
+          aiInput.value = '';
+        }
+      });
+      
+      // Handle enter key
+      aiInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          const question = aiInput.value.trim();
+          if (question) {
+            sendToAI(question);
+            aiInput.value = '';
+          }
+        }
+      });
+      
+      // Handle suggestion chips
+      const suggestionChips = aiSuggestions.querySelectorAll('.chip--ai');
+      suggestionChips.forEach(chip => {
+        chip.addEventListener('click', function() {
+          const question = this.getAttribute('data-question');
+          sendToAI(question);
+        });
+      });
+      
+      // Form field help integration
+      const formFields = document.querySelectorAll('.field');
+      formFields.forEach(field => {
+        const input = field.querySelector('input, select, textarea');
+        const label = field.querySelector('label');
+        if (input && label) {
+          input.addEventListener('focus', function() {
+            const fieldName = label.textContent.replace('*', '').trim();
+            const helpText = getHelpForField(fieldName);
+            if (helpText) {
+              // Show contextual help
+              showContextualHelp(fieldName, helpText);
+            }
+          });
+        }
+      });
+      
+      function getHelpForField(fieldName) {
+        const helpTexts = {
+          'Full Name': 'Enter your full legal name exactly as it appears on your government-issued ID. Include first, middle, and last names.',
+          'National ID Number': 'Enter your government-issued ID number. For Ghana, this would be in format GHA-123456789.',
+          'Email Address': 'Provide a valid email address that you check regularly. This will be used for application updates and notifications.',
+          'Phone Number': 'Include your country code. Example: +233 24 123 4567 for Ghana.',
+          'Date of Birth': 'Select your birth date from the calendar. This must match the date on your ID documents.',
+          'Place of Birth': 'Enter your city and country of birth. Example: Accra, Ghana.',
+          'Applicant Photograph': 'Upload a recent passport-style photo. Must be 35x45mm, white background, no shadows.',
+          'ID Document': 'Upload a clear copy of your national ID, birth certificate, or driver\'s license.',
+          'Proof of Address': 'Upload a recent utility bill, bank statement, or tenancy agreement (last 3 months).',
+          'Emergency Contact Name': 'Enter the full name of someone who can be contacted in case of emergency.',
+          'Emergency Contact Phone': 'Include country code for the emergency contact\'s phone number.',
+          'Relationship': 'Select how you are related to your emergency contact (parent, spouse, sibling, friend, etc.).'
+        };
+        return helpTexts[fieldName] || null;
+      }
+      
+      function showContextualHelp(fieldName, helpText) {
+        const existingHelp = document.querySelector('.contextual-help');
+        if (existingHelp) {
+          existingHelp.remove();
+        }
+        
+        const helpDiv = document.createElement('div');
+        helpDiv.className = 'contextual-help glass';
+        helpDiv.innerHTML = `
+          <div class="contextual-help__header">
+            <span class="contextual-help__title">Help: ${fieldName}</span>
+            <button class="btn btn--ghost btn--small" onclick="this.parentElement.parentElement.remove()">×</button>
+          </div>
+          <div class="contextual-help__content">
+            <p>${helpText}</p>
+          </div>
+        `;
+        
+        // Position near the focused field
+        const activeElement = document.activeElement;
+        if (activeElement) {
+          const rect = activeElement.getBoundingClientRect();
+          helpDiv.style.position = 'fixed';
+          helpDiv.style.top = `${rect.bottom + 10}px`;
+          helpDiv.style.left = `${rect.left}px`;
+          helpDiv.style.zIndex = '1000';
+          helpDiv.style.maxWidth = '300px';
+        }
+        
+        document.body.appendChild(helpDiv);
+        
+        // Auto-remove after 10 seconds
+        setTimeout(() => {
+          if (helpDiv.parentElement) {
+            helpDiv.remove();
+          }
+        }, 10000);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    NPATS - National Passport Application Tracking System
+    Dashboard Interface
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="NPATS Dashboard - Real-time application tracking and management" />
+  <title>Dashboard · NPATS</title>
+
+  <!-- External styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/futuristic.css" />
+  <link rel="stylesheet" href="css/glassmorphism.css" />
+
+  <!-- Preconnects for future font/icon CDNs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body class="app" id="top">
+  <!-- Background: animated gradient + glow layers -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__gradient"></div>
+    <div class="bg__grid"></div>
+    <div class="bg__glow bg__glow--a"></div>
+    <div class="bg__glow bg__glow--b"></div>
+    <div class="bg__noise"></div>
+  </div>
+
+  <!-- Skip link (accessibility) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =========================
+       HEADER / NAVBAR
+       ========================= -->
+  <header class="header header--sticky" id="header">
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav__container">
+        <!-- Brand -->
+        <a class="brand" href="index.html" aria-label="NPATS Home">
+          <span class="brand__mark" aria-hidden="true">
+            <span class="brand__orb"></span>
+            <span class="brand__pulse"></span>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">NPATS</span>
+            <span class="brand__tag">National Passport Application Tracking System</span>
+          </span>
+        </a>
+
+        <!-- Desktop links -->
+        <div class="nav__links" id="navLinks" role="navigation" aria-label="Site">
+          <a class="nav__link" href="index.html">Home</a>
+          <a class="nav__link" href="dashboard.html">Dashboard</a>
+          <a class="nav__link" href="application.html">Apply</a>
+          <a class="nav__link" href="tracking.html">Track Application</a>
+          <a class="nav__link" href="users.html">Users</a>
+        </div>
+
+        <!-- Actions -->
+        <div class="nav__actions">
+          <button class="btn btn--ghost btn--icon" type="button" id="themeToggle" aria-label="Toggle theme" aria-pressed="false">
+            <span class="icon" aria-hidden="true"></span>
+          </button>
+
+          <!-- Language selector -->
+          <label class="sr-only" for="langSelect">Language</label>
+          <select class="select select--nav" id="langSelect" aria-label="Select language">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+          </select>
+
+          <!-- Auth buttons -->
+          <a class="btn btn--primary" href="login.php" id="loginBtn" aria-label="Sign in to live portal">Sign in</a>
+          <a class="btn btn--primary" href="#logout" id="logoutBtn" aria-label="Logout" hidden>Logout</a>
+
+          <!-- Mobile menu toggle -->
+          <button
+            class="btn btn--ghost btn--icon nav__toggle"
+            type="button"
+            id="navToggle"
+            aria-label="Open menu"
+            aria-controls="mobileMenu"
+            aria-expanded="false"
+          >
+            <span class="icon" aria-hidden="true">=</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu panel -->
+      <div class="nav__mobile" id="mobileMenu" aria-label="Mobile navigation" hidden>
+        <div class="nav__mobileInner glass">
+          <a class="nav__mobileLink" href="index.html">Home</a>
+          <a class="nav__mobileLink" href="dashboard.html">Dashboard</a>
+          <a class="nav__mobileLink" href="application.html">Apply</a>
+          <a class="nav__mobileLink" href="tracking.html">Track Application</a>
+          <a class="nav__mobileLink" href="users.html">Users</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================
+       HERO SECTION
+       ========================= -->
+  <section class="hero" id="dashboardHero" aria-labelledby="dashboardHeroTitle">
+    <div class="hero__background">
+      <div class="hero__gradient"></div>
+      <div class="hero__particles"></div>
+      <div class="hero__glow hero__glow--primary"></div>
+      <div class="hero__glow hero__glow--secondary"></div>
+    </div>
+    
+    <div class="container hero__container">
+      <div class="hero__content">
+        <div class="hero__badge glass" role="status" aria-label="System status">
+          <span class="hero__badgeDot" aria-hidden="true"></span>
+          <span class="hero__badgeText">Command Center · Real-time Analytics</span>
+        </div>
+
+        <h1 class="hero__title" id="dashboardHeroTitle">
+          Command
+          <span class="hero__titleAccent">Dashboard</span>
+        </h1>
+
+        <p class="hero__subtitle" id="dashboardHeroSubtitle">
+          Monitor, manage, and optimize passport application processing with advanced analytics and real-time insights.
+        </p>
+
+        <div class="hero__cta" role="group" aria-label="Quick actions">
+          <a class="btn btn--primary btn--glow" href="#dashboard">
+            <span class="btn__icon">📊</span>
+            View Dashboard
+          </a>
+          <a class="btn btn--ghost btn--glow" href="application.html">
+            <span class="btn__icon">📝</span>
+            New Application
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="heroCard glass">
+          <div class="heroCard__top">
+            <div class="heroCard__title">
+              <span class="heroCard__chip">Live</span>
+              <span>Analytics Overview</span>
+            </div>
+            <div class="heroCard__dots" aria-hidden="true">
+              <span class="dot dot--green"></span>
+              <span class="dot dot--green"></span>
+              <span class="dot dot--green"></span>
+            </div>
+          </div>
+
+          <div class="heroCard__skeleton" aria-hidden="true">
+            <div class="sk sk--line"></div>
+            <div class="sk sk--grid">
+              <div class="sk sk--tile"></div>
+              <div class="sk sk--tile"></div>
+            </div>
+            <div class="sk sk--line"></div>
+          </div>
+
+          <div class="heroCard__footer">
+            <div class="pill pill--neon">
+              <span class="pill__dot" aria-hidden="true"></span>
+              Real-time Processing
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       MAIN
+       ========================= -->
+  <main class="main" id="main">
+    <!-- =========================
+         DASHBOARD SECTION
+         ========================= -->
+    <section class="section" id="dashboard" aria-labelledby="dashboardTitle">
+      <div class="container">
+        <header class="section__header">
+          <h1 class="section__title" id="dashboardTitle">Dashboard</h1>
+          <p class="section__subtitle">Real-time application monitoring and management</p>
+          <button class="btn btn--ghost btn--small audioBtn" type="button" data-audio-target="#dashboard" aria-label="Play audio for dashboard section">
+            <span class="icon" aria-hidden="true"></span>
+            <span class="audioBtn__text">Play audio</span>
+          </button>
+        </header>
+
+        <div class="grid grid--dashboard">
+          <!-- District Filter -->
+          <div class="district-filter">
+            <label class="district-filter__label" for="districtFilter">Filter by District:</label>
+            <select class="select district-filter__select" id="districtFilter" aria-label="Filter by district" onchange="updateDistrictStatistics(this.value)">
+              <option value="all">All Districts</option>
+              <option value="berea">Berea</option>
+              <option value="butha-buthe">Butha-Buthe</option>
+              <option value="leribe">Leribe</option>
+              <option value="mafeteng">Mafeteng</option>
+              <option value="maseru">Maseru</option>
+              <option value="mohales-hoek">Mohale's Hoek</option>
+              <option value="mokhotlong">Mokhotlong</option>
+              <option value="qachas-nek">Qacha's Nek</option>
+              <option value="quthing">Quthing</option>
+              <option value="thaba-tseka">Thaba-Tseka</option>
+            </select>
+          </div>
+
+          <!-- KPI cards -->
+          <article class="kpi glass">
+            <div class="kpi__label">Total Applications</div>
+            <div class="kpi__value mono" id="kpiTotal">12,480</div>
+            <div class="kpi__trend">
+              <span class="kpi__dot kpi__dot--up" aria-hidden="true"></span>
+              <span class="kpi__trendText">+4.2% this week</span>
+            </div>
+          </article>
+
+          <article class="kpi glass">
+            <div class="kpi__label">Processing</div>
+            <div class="kpi__value mono" id="kpiProcessing">3,106</div>
+            <div class="kpi__trend">
+              <span class="kpi__dot kpi__dot--mid" aria-hidden="true"></span>
+              <span class="kpi__trendText">Stable load</span>
+            </div>
+          </article>
+
+          <article class="kpi glass">
+            <div class="kpi__label">Ready for Collection</div>
+            <div class="kpi__value mono" id="kpiReady">642</div>
+            <div class="kpi__trend">
+              <span class="kpi__dot kpi__dot--up" aria-hidden="true"></span>
+              <span class="kpi__trendText">+18 today</span>
+            </div>
+          </article>
+
+          <!-- Progress preview -->
+          <article class="panel glass panel--span2" aria-label="Stage progress preview">
+            <header class="panel__header">
+              <h3 class="panel__title">Stage completion</h3>
+              <div class="panel__meta mono">Last sync: <time datetime="2026-04-07T11:14:00Z" id="syncTime">11:14</time></div>
+            </header>
+
+            <div class="progressList" role="list">
+              <div class="progressItem" role="listitem">
+                <div class="progressItem__row">
+                  <div class="progressItem__label">Document Verification</div>
+                  <div class="progressItem__value mono">72%</div>
+                </div>
+                <div class="progressBar" role="progressbar" aria-label="Document Verification progress" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progressBar__fill" style="width: 72%"></div>
+                </div>
+              </div>
+
+              <div class="progressItem" role="listitem">
+                <div class="progressItem__row">
+                  <div class="progressItem__label">Biometric Capture</div>
+                  <div class="progressItem__value mono">54%</div>
+                </div>
+                <div class="progressBar" role="progressbar" aria-label="Biometric Capture progress" aria-valuenow="54" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progressBar__fill progressBar__fill--indigo" style="width: 54%"></div>
+                </div>
+              </div>
+
+              <div class="progressItem" role="listitem">
+                <div class="progressItem__row">
+                  <div class="progressItem__label">Background Check</div>
+                  <div class="progressItem__value mono">36%</div>
+                </div>
+                <div class="progressBar" role="progressbar" aria-label="Background Check progress" aria-valuenow="36" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progressBar__fill progressBar__fill--violet" style="width: 36%"></div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="panel__footer">
+              <button class="btn btn--ghost btn--small" type="button" id="refreshDashboard" aria-label="Refresh dashboard">
+                Refresh
+              </button>
+              <span class="panel__hint muted">Live data updates every 5 minutes</span>
+            </footer>
+          </article>
+
+          <!-- Activity / log preview -->
+          <article class="panel glass" aria-label="Activity log">
+            <header class="panel__header">
+              <h3 class="panel__title">Activity log</h3>
+              <div class="panel__meta mono">Audit-ready</div>
+            </header>
+
+            <ol class="log" id="activityLog" aria-label="Recent actions">
+              <li class="log__item">
+                <span class="log__dot log__dot--success" aria-hidden="true"></span>
+                <span class="log__text">Officer updated stage: <strong>Document Verification</strong></span>
+                <time class="log__time mono" datetime="2026-04-07T10:55:00Z">10:55</time>
+              </li>
+              <li class="log__item">
+                <span class="log__dot log__dot--info" aria-hidden="true"></span>
+                <span class="log__text">Applicant tracked application: <strong>NPATS-20260407-A1B2C3</strong></span>
+                <time class="log__time mono" datetime="2026-04-07T10:41:00Z">10:41</time>
+              </li>
+              <li class="log__item">
+                <span class="log__dot log__dot--warn" aria-hidden="true"></span>
+                <span class="log__text">Background check flagged for review</span>
+                <time class="log__time mono" datetime="2026-04-07T10:22:00Z">10:22</time>
+              </li>
+              <li class="log__item">
+                <span class="log__dot log__dot--info" aria-hidden="true"></span>
+                <span class="log__text">New application submitted by officer</span>
+                <time class="log__time mono" datetime="2026-04-07T10:02:00Z">10:02</time>
+              </li>
+            </ol>
+          </article>
+
+          <!-- Quick Actions Panel -->
+          <article class="panel glass panel--span2" aria-label="Quick actions">
+            <header class="panel__header">
+              <h3 class="panel__title">Quick Actions</h3>
+              <div class="panel__meta mono">Officer tools</div>
+            </header>
+
+            <div class="quickActions" role="group" aria-label="Quick action buttons">
+              <a class="btn btn--primary btn--glow" href="application.html" id="newApplicationBtn">
+                <span class="icon" aria-hidden="true">+</span>
+                New Application
+              </a>
+              <a class="btn btn--ghost" href="tracking.html" id="trackApplicationBtn">
+                <span class="icon" aria-hidden="true"></span>
+                Track Application
+              </a>
+              <a class="btn btn--ghost" href="processing.html" id="processingBtn">
+                <span class="icon" aria-hidden="true"></span>
+                Processing Queue
+              </a>
+              <a class="btn btn--ghost" href="release.html" id="releaseBtn">
+                <span class="icon" aria-hidden="true"></span>
+                Release Management
+              </a>
+            </div>
+          </article>
+
+          <!-- System Status -->
+          <article class="panel glass" aria-label="System status">
+            <header class="panel__header">
+              <h3 class="panel__title">System Status</h3>
+              <div class="panel__meta mono">Health monitoring</div>
+            </header>
+
+            <div class="systemStatus" role="list">
+              <div class="statusItem" role="listitem">
+                <div class="statusItem__label">Database</div>
+                <div class="statusItem__value">
+                  <span class="status-indicator status--active" aria-hidden="true"></span>
+                  <span class="statusItem__text">Operational</span>
+                </div>
+              </div>
+              <div class="statusItem" role="listitem">
+                <div class="statusItem__label">API Services</div>
+                <div class="statusItem__value">
+                  <span class="status-indicator status--active" aria-hidden="true"></span>
+                  <span class="statusItem__text">Running</span>
+                </div>
+              </div>
+              <div class="statusItem" role="listitem">
+                <div class="statusItem__label">AI Processing</div>
+                <div class="statusItem__value">
+                  <span class="status-indicator status--active" aria-hidden="true"></span>
+                  <span class="statusItem__text">Active</span>
+                </div>
+              </div>
+              <div class="statusItem" role="listitem">
+                <div class="statusItem__label">Backup Systems</div>
+                <div class="statusItem__value">
+                  <span class="status-indicator status--active" aria-hidden="true"></span>
+                  <span class="statusItem__text">Synced</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- District Statistics Section -->
+    <section class="section" id="districtStats" aria-labelledby="districtStatsTitle">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="districtStatsTitle">District Statistics</h2>
+          <p class="section__subtitle">Application statistics per district office</p>
+        </header>
+
+        <div class="district-stats" id="districtStatsContainer">
+          <!-- District cards will be dynamically generated here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         PREDICTIVE & DATA-DRIVEN FEATURES SECTION
+         ========================= -->
+    <section class="section" id="predictive" aria-labelledby="predictiveTitle">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="predictiveTitle">Predictive & Data-Driven Features</h2>
+          <p class="section__subtitle">
+            Machine learning predictions, analytics insights, and automated decision support.
+          </p>
+          <button class="btn btn--ghost btn--small audioBtn" type="button" data-audio-target="#predictive" aria-label="Play audio for predictive section">
+            <span class="icon" aria-hidden="true">-</span>
+            <span class="audioBtn__text">Play audio</span>
+          </button>
+        </header>
+
+        <div class="grid grid--features" role="list">
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">Predictive Analytics</h3>
+            <p class="card__text">
+              AI-powered insights forecasting processing times and resource requirements.
+            </p>
+            <div class="card__meta mono">ML: TensorFlow + PyTorch</div>
+          </article>
+
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">Smart Recommendations</h3>
+            <p class="card__text">
+              Context-aware suggestions for optimal processing paths and document requirements.
+            </p>
+            <div class="card__meta mono">AI: Contextual Intelligence</div>
+          </article>
+
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">Automated Workflows</h3>
+            <p class="card__text">
+              Intelligent routing and task automation based on historical patterns.
+            </p>
+            <div class="card__meta mono">Automation: RPA + AI</div>
+          </article>
+
+          <article class="card glass card--hover" role="listitem">
+            <div class="card__icon" aria-hidden="true">-</div>
+            <h3 class="card__title">Real-time Insights</h3>
+            <p class="card__text">
+              Live data visualization with anomaly detection and trend analysis.
+            </p>
+            <div class="card__meta mono">Analytics: Real-time + Stream</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       FOOTER
+       ========================= -->
+  <footer class="footer" aria-label="Footer">
+    <div class="container footer__container glass">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__logo" aria-hidden="true">NPATS</div>
+          <p class="footer__text muted">
+            Real-time passport application tracking and management
+          </p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer links">
+          <a class="footer__link" href="index.html">Home</a>
+          <a class="footer__link" href="#privacy">Privacy</a>
+          <a class="footer__link" href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="muted">© <span id="year">2026</span> NPATS. All rights reserved.</span>
+        <a class="footer__link muted" href="index.html#top">Back to home</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/applications.js" defer></script>
+  <script src="js/districts.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script>
+    // Page access restriction and functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      if (!window.NPATSAuth?.canAccessPage('dashboard')) {
+        window.location.href = 'login.php';
+        return;
+      }
+      
+      // Update dashboard statistics
+      updateDashboardStatistics();
+      
+      // Setup report generation
+      setupReportGeneration();
+      
+      // Setup search functionality
+      setupSearch();
+      
+      // Setup real-time updates
+      setupRealTimeUpdates();
+      
+      // Setup user management
+      setupUserManagement();
+      
+      // Setup global search
+      setupGlobalSearch();
+    });
+    
+    function updateDashboardStatistics() {
+      const stats = window.NPATSDashboard?.calculateDashboardStatistics();
+      if (!stats) return;
+      
+      // Update KPI cards
+      updateKPICard('kpiTotal', stats.totalApplications);
+      updateKPICard('kpiProcessing', stats.processing);
+      updateKPICard('kpiReady', stats.ready);
+      
+      // Update additional statistics
+      updateKPICard('totalUsers', stats.totalUsers);
+      updateKPICard('totalDistricts', stats.totalDistricts);
+      updateKPICard('systemUptime', stats.systemUptime + '%');
+      
+      // Update district statistics
+      renderDistrictStatistics(stats.districtStats);
+      
+      // Update performance metrics
+      updatePerformanceMetrics(stats);
+      
+      // Update charts
+      updateCharts(stats.trends);
+    }
+    
+    function updateKPICard(elementId, value) {
+      const element = document.getElementById(elementId);
+      if (element) {
+        element.textContent = value;
+      }
+    }
+    
+    function renderDistrictStatistics(districtStats) {
+      const container = document.getElementById('districtStatsContainer');
+      if (!container) return;
+      
+      const districtCards = districtStats.map(district => `
+        <div class="district-stat-card glass">
+          <div class="district-stat__header">
+            <div class="district-stat__name">${district.name}</div>
+            <div class="district-stat__code">${district.code}</div>
+          </div>
+          <div class="district-stat__metrics">
+            <div class="district-stat__metric">
+              <div class="district-stat__value">${district.total}</div>
+              <div class="district-stat__label">Total</div>
+            </div>
+            <div class="district-stat__metric">
+              <div class="district-stat__value">${district.processing}</div>
+              <div class="district-stat__label">Processing</div>
+            </div>
+            <div class="district-stat__metric">
+              <div class="district-stat__value">${district.ready}</div>
+              <div class="district-stat__label">Ready</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      
+      container.innerHTML = districtCards;
+    }
+    
+    function updatePerformanceMetrics(stats) {
+      const metricsContainer = document.getElementById('performanceMetrics');
+      if (!metricsContainer) return;
+      
+      metricsContainer.innerHTML = `
+        <div class="metric-item">
+          <span class="metric-label">Average Processing Time:</span>
+          <span class="metric-value">${stats.averageProcessingTime} days</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Fraud Detection Accuracy:</span>
+          <span class="metric-value">${stats.fraudDetectionAccuracy}%</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Today's Applications:</span>
+          <span class="metric-value">${stats.today}</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">This Week:</span>
+          <span class="metric-value">${stats.thisWeek}</span>
+        </div>
+      `;
+    }
+    
+    function updateCharts(trendData) {
+      // In a real implementation, this would update chart libraries like Chart.js
+      console.log('Chart data updated:', trendData);
+      
+      // For now, we'll create a simple text representation
+      const chartContainer = document.getElementById('trendChart');
+      if (chartContainer && trendData.length > 0) {
+        const latestData = trendData[trendData.length - 1];
+        chartContainer.innerHTML = `
+          <div class="chart-summary glass">
+            <h4>Application Trends (Last 30 Days)</h4>
+            <p>Latest: ${latestData.submissions} submissions, ${latestData.completed} completed</p>
+            <div class="trend-indicator ${latestData.submissions > 5 ? 'trend-up' : 'trend-stable'}">
+              ${latestData.submissions > 5 ? 'Increasing' : 'Stable'}
+            </div>
+          </div>
+        `;
+      }
+    }
+    
+    function setupReportGeneration() {
+      const reportForm = document.getElementById('reportForm');
+      if (reportForm) {
+        reportForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const formData = new FormData(e.target);
+          const reportType = formData.get('reportType');
+          const format = formData.get('format');
+          
+          if (!reportType || !format) {
+            window.NPATSAuth?.showNotification('Please select report type and format', 'error');
+            return;
+          }
+          
+          try {
+            const filters = {
+              status: formData.get('status') || null,
+              stage: formData.get('stage') || null,
+              district: formData.get('district') || null,
+              dateFrom: formData.get('dateFrom') || null,
+              dateTo: formData.get('dateTo') || null
+            };
+            
+            const report = window.NPATSDashboard?.generateReport(reportType, filters);
+            window.NPATSDashboard?.exportReport(report, format);
+            
+            window.NPATSAuth?.showNotification('Report generated successfully', 'success');
+          } catch (error) {
+            window.NPATSAuth?.showNotification('Error generating report: ' + error.message, 'error');
+          }
+        });
+      }
+    }
+    
+    function setupSearch() {
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', function(e) {
+          const query = e.target.value.trim();
+          if (query.length >= 3) {
+            performSearch(query);
+          } else if (query.length === 0) {
+            clearSearchResults();
+          }
+        });
+      }
+    }
+    
+    function performSearch(query) {
+      const applications = window.NPATSApplications?.searchApplications(query) || [];
+      const users = window.NPATSAuth?.getAllUsers()?.filter(user => 
+        user.username.toLowerCase().includes(query.toLowerCase()) ||
+        user.email.toLowerCase().includes(query.toLowerCase()) ||
+        `${user.firstName} ${user.lastName}`.toLowerCase().includes(query.toLowerCase())
+      ) || [];
+      
+      displaySearchResults(applications, users);
+    }
+    
+    function displaySearchResults(applications, users) {
+      const resultsContainer = document.getElementById('searchResults');
+      if (!resultsContainer) return;
+      
+      let html = '<div class="search-results glass">';
+      
+      if (applications.length > 0) {
+        html += '<h4>Applications</h4>';
+        applications.forEach(app => {
+          html += `
+            <div class="search-result-item">
+              <strong>${app.id}</strong> - ${app.applicantName} - ${app.status}
+            </div>
+          `;
+        });
+      }
+      
+      if (users.length > 0) {
+        html += '<h4>Users</h4>';
+        users.forEach(user => {
+          html += `
+            <div class="search-result-item">
+              <strong>${user.username}</strong> - ${user.firstName} ${user.lastName} - ${user.role}
+            </div>
+          `;
+        });
+      }
+      
+      if (applications.length === 0 && users.length === 0) {
+        html += '<p>No results found</p>';
+      }
+      
+      html += '</div>';
+      resultsContainer.innerHTML = html;
+    }
+    
+    function clearSearchResults() {
+      const resultsContainer = document.getElementById('searchResults');
+      if (resultsContainer) {
+        resultsContainer.innerHTML = '';
+      }
+    }
+    
+    function setupRealTimeUpdates() {
+      // Simulate real-time updates every 30 seconds
+      setInterval(() => {
+        updateDashboardStatistics();
+        window.NPATSAuth?.showNotification('Dashboard updated', 'info');
+      }, 30000);
+    }
+    
+    function setupUserManagement() {
+      const userManagementBtn = document.getElementById('userManagementBtn');
+      if (userManagementBtn) {
+        userManagementBtn.addEventListener('click', function() {
+          if (!window.NPATSAuth?.hasPermission('manage_users')) {
+            window.NPATSAuth?.showNotification('Insufficient permissions', 'error');
+            return;
+          }
+          
+          showUserManagementModal();
+        });
+      }
+    }
+    
+    function showUserManagementModal() {
+      const users = window.NPATSAuth?.getAllUsers() || [];
+      
+      const modal = document.createElement('div');
+      modal.className = 'modal glass';
+      modal.innerHTML = `
+        <div class="modal__content">
+          <div class="modal__header">
+            <h3>User Management</h3>
+            <button class="btn btn--ghost btn--small" onclick="this.closest('.modal').remove()">×</button>
+          </div>
+          <div class="modal__body">
+            <div class="user-list">
+              ${users.map(user => `
+                <div class="user-item glass">
+                  <div class="user-info">
+                    <strong>${user.firstName} ${user.lastName}</strong>
+                    <span class="user-role">${user.role}</span>
+                    <span class="user-status ${user.isActive ? 'active' : 'inactive'}">
+                      ${user.isActive ? 'Active' : 'Inactive'}
+                    </span>
+                  </div>
+                  <div class="user-actions">
+                    <button class="btn btn--ghost btn--small" onclick="editUser(${user.id})">Edit</button>
+                    <button class="btn btn--ghost btn--small" onclick="toggleUserStatus(${user.id})">
+                      ${user.isActive ? 'Deactivate' : 'Activate'}
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="modal__footer">
+            <button class="btn btn--primary" onclick="addNewUser()">Add New User</button>
+          </div>
+        </div>
+      `;
+      
+      document.body.appendChild(modal);
+    }
+    
+    function setupGlobalSearch() {
+      const globalSearchBtn = document.getElementById('globalSearchBtn');
+      if (globalSearchBtn) {
+        globalSearchBtn.addEventListener('click', function() {
+          const searchModal = document.createElement('div');
+          searchModal.className = 'modal glass';
+          searchModal.innerHTML = `
+            <div class="modal__content">
+              <div class="modal__header">
+                <h3>Global Search</h3>
+                <button class="btn btn--ghost btn--small" onclick="this.closest('.modal').remove()">×</button>
+              </div>
+              <div class="modal__body">
+                <input type="text" class="input" id="globalSearchInput" placeholder="Search applications, users, or districts...">
+                <div id="globalSearchResults"></div>
+              </div>
+            </div>
+          `;
+          
+          document.body.appendChild(searchModal);
+          
+          const searchInput = searchModal.querySelector('#globalSearchInput');
+          searchInput.focus();
+          
+          searchInput.addEventListener('input', function(e) {
+            const query = e.target.value.trim();
+            if (query.length >= 2) {
+              performGlobalSearch(query);
+            } else {
+              document.getElementById('globalSearchResults').innerHTML = '';
+            }
+          });
+        });
+      }
+    }
+    
+    function performGlobalSearch(query) {
+      const applications = window.NPATSApplications?.searchApplications(query) || [];
+      const users = window.NPATSAuth?.getAllUsers()?.filter(user => 
+        user.username.toLowerCase().includes(query.toLowerCase()) ||
+        user.email.toLowerCase().includes(query.toLowerCase()) ||
+        `${user.firstName} ${user.lastName}`.toLowerCase().includes(query.toLowerCase())
+      ) || [];
+      
+      const districts = window.NPATSDistricts?.districts?.filter(district =>
+        district.name.toLowerCase().includes(query.toLowerCase()) ||
+        district.id.toLowerCase().includes(query.toLowerCase())
+      ) || [];
+      
+      displayGlobalSearchResults(applications, users, districts);
+    }
+    
+    function displayGlobalSearchResults(applications, users, districts) {
+      const resultsContainer = document.getElementById('globalSearchResults');
+      if (!resultsContainer) return;
+      
+      let html = '<div class="global-search-results">';
+      
+      if (applications.length > 0) {
+        html += '<h4>Applications</h4>';
+        applications.forEach(app => {
+          html += `
+            <div class="search-result-item" onclick="viewApplication('${app.id}')">
+              <strong>${app.id}</strong> - ${app.applicantName} - ${app.status}
+            </div>
+          `;
+        });
+      }
+      
+      if (users.length > 0) {
+        html += '<h4>Users</h4>';
+        users.forEach(user => {
+          html += `
+            <div class="search-result-item" onclick="viewUser(${user.id})">
+              <strong>${user.username}</strong> - ${user.firstName} ${user.lastName} - ${user.role}
+            </div>
+          `;
+        });
+      }
+      
+      if (districts.length > 0) {
+        html += '<h4>Districts</h4>';
+        districts.forEach(district => {
+          html += `
+            <div class="search-result-item" onclick="viewDistrict('${district.id}')">
+              <strong>${district.name}</strong> - ${district.code}
+            </div>
+          `;
+        });
+      }
+      
+      if (applications.length === 0 && users.length === 0 && districts.length === 0) {
+        html += '<p>No results found</p>';
+      }
+      
+      html += '</div>';
+      resultsContainer.innerHTML = html;
+    }
+    
+    // Make functions globally available
+    window.viewApplication = function(applicationId) {
+      window.location.href = `tracking.html?id=${applicationId}`;
+    };
+    
+    window.viewUser = function(userId) {
+      console.log('View user:', userId);
+      // Implementation would show user details
+    };
+    
+    window.viewDistrict = function(districtId) {
+      console.log('View district:', districtId);
+      // Implementation would show district details
+    };
+    
+    window.editUser = function(userId) {
+      console.log('Edit user:', userId);
+      // Implementation would show edit user form
+    };
+    
+    window.toggleUserStatus = function(userId) {
+      try {
+        const user = window.NPATSAuth?.getAllUsers().find(u => u.id === userId);
+        if (user) {
+          window.NPATSAuth?.updateUser(userId, { isActive: !user.isActive });
+          window.NPATSAuth?.showNotification(`User ${user.isActive ? 'deactivated' : 'activated'}`, 'success');
+          showUserManagementModal(); // Refresh modal
+        }
+      } catch (error) {
+        window.NPATSAuth?.showNotification('Error updating user: ' + error.message, 'error');
+      }
+    };
+    
+    window.addNewUser = function() {
+      console.log('Add new user');
+      // Implementation would show add user form
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    NPATS - National Passport Application Tracking System
+    User Management Interface
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="NPATS Users - Manage system users and permissions" />
+  <title>Users · NPATS</title>
+
+  <!-- External styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/futuristic.css" />
+  <link rel="stylesheet" href="css/glassmorphism.css" />
+
+  <!-- Preconnects for future font/icon CDNs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body class="app" id="top">
+  <!-- Background: animated gradient + glow layers -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__gradient"></div>
+    <div class="bg__grid"></div>
+    <div class="bg__glow bg__glow--a"></div>
+    <div class="bg__glow bg__glow--b"></div>
+    <div class="bg__noise"></div>
+  </div>
+
+  <!-- Skip link (accessibility) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =========================
+       HEADER / NAVBAR
+       ========================= -->
+  <header class="header header--sticky" id="header">
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav__container">
+        <!-- Brand -->
+        <a class="brand" href="index.html" aria-label="NPATS Home">
+          <span class="brand__mark" aria-hidden="true">
+            <span class="brand__orb"></span>
+            <span class="brand__pulse"></span>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">NPATS</span>
+            <span class="brand__tag">National Passport Application Tracking System</span>
+          </span>
+        </a>
+
+        <!-- Desktop links -->
+        <div class="nav__links" id="navLinks" role="navigation" aria-label="Site">
+          <a class="nav__link" href="index.html">Home</a>
+          <a class="nav__link" href="dashboard.html">Dashboard</a>
+          <a class="nav__link" href="application.html">Apply</a>
+          <a class="nav__link" href="tracking.html">Track Application</a>
+          <a class="nav__link" href="processing.html">Processing</a>
+          <a class="nav__link" href="release.html">Release</a>
+          <a class="nav__link" href="users.html">Users</a>
+        </div>
+
+        <!-- Actions -->
+        <div class="nav__actions">
+          <button class="btn btn--ghost btn--icon" type="button" id="themeToggle" aria-label="Toggle theme" aria-pressed="false">
+            <span class="icon" aria-hidden="true"></span>
+          </button>
+
+          <!-- Language selector -->
+          <label class="sr-only" for="langSelect">Language</label>
+          <select class="select select--nav" id="langSelect" aria-label="Select language">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+          </select>
+
+          <!-- Auth buttons -->
+          <a class="btn btn--primary" href="login.php" id="loginBtn" aria-label="Sign in to live portal">Sign in</a>
+          <a class="btn btn--primary" href="#logout" id="logoutBtn" aria-label="Logout" hidden>Logout</a>
+
+          <!-- Mobile menu toggle -->
+          <button
+            class="btn btn--ghost btn--icon nav__toggle"
+            type="button"
+            id="navToggle"
+            aria-label="Open menu"
+            aria-controls="mobileMenu"
+            aria-expanded="false"
+          >
+            <span class="icon" aria-hidden="true">=</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu panel -->
+      <div class="nav__mobile" id="mobileMenu" aria-label="Mobile navigation" hidden>
+        <div class="nav__mobileInner glass">
+          <a class="nav__mobileLink" href="index.html">Home</a>
+          <a class="nav__mobileLink" href="dashboard.html">Dashboard</a>
+          <a class="nav__mobileLink" href="application.html">Apply</a>
+          <a class="nav__mobileLink" href="tracking.html">Track Application</a>
+          <a class="nav__mobileLink" href="processing.html">Processing</a>
+          <a class="nav__mobileLink" href="release.html">Release</a>
+          <a class="nav__mobileLink" href="users.html">Users</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================
+       HERO SECTION
+       ========================= -->
+  <section class="hero" id="usersHero" aria-labelledby="usersHeroTitle">
+    <div class="hero__background">
+      <div class="hero__gradient"></div>
+      <div class="hero__particles"></div>
+      <div class="hero__glow hero__glow--primary"></div>
+      <div class="hero__glow hero__glow--secondary"></div>
+    </div>
+    
+    <div class="container hero__container">
+      <div class="hero__content">
+        <div class="hero__badge glass" role="status" aria-label="System status">
+          <span class="hero__badgeDot" aria-hidden="true"></span>
+          <span class="hero__badgeText">User Management · Role-Based Access</span>
+        </div>
+
+        <h1 class="hero__title" id="usersHeroTitle">
+          User
+          <span class="hero__titleAccent">Management</span>
+        </h1>
+
+        <p class="hero__subtitle" id="usersHeroSubtitle">
+          Manage system users, roles, and permissions with comprehensive access control and audit trails.
+        </p>
+
+        <div class="hero__cta" role="group" aria-label="Quick actions">
+          <a class="btn btn--primary btn--glow" href="#users">
+            <span class="btn__icon">👥</span>
+            Manage Users
+          </a>
+          <a class="btn btn--ghost btn--glow" href="#addUser">
+            <span class="btn__icon">+</span>
+            Add User
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="heroCard glass">
+          <div class="heroCard__top">
+            <div class="heroCard__title">
+              <span class="heroCard__chip">Secure</span>
+              <span>Access Control</span>
+            </div>
+            <div class="heroCard__dots" aria-hidden="true">
+              <span class="dot dot--green"></span>
+              <span class="dot dot--green"></span>
+              <span class="dot dot--green"></span>
+            </div>
+          </div>
+
+          <div class="heroCard__skeleton" aria-hidden="true">
+            <div class="sk sk--line"></div>
+            <div class="sk sk--grid">
+              <div class="sk sk--tile"></div>
+              <div class="sk sk--tile"></div>
+            </div>
+            <div class="sk sk--line"></div>
+          </div>
+
+          <div class="heroCard__footer">
+            <div class="pill pill--neon">
+              <span class="pill__dot" aria-hidden="true"></span>
+              Role-Based Security
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       MAIN
+       ========================= -->
+  <main class="main" id="main">
+    <!-- =========================
+         USER MANAGEMENT SECTION
+         ========================= -->
+    <section class="section" id="users" aria-labelledby="usersTitle">
+      <div class="container">
+        <header class="section__header">
+          <h1 class="section__title" id="usersTitle">User Management</h1>
+          <p class="section__subtitle">
+            Manage system users, roles, and permissions
+          </p>
+          <button class="btn btn--ghost btn--small audioBtn" type="button" data-audio-target="#users" aria-label="Play audio for users section">
+            <span class="icon" aria-hidden="true"></span>
+            <span class="audioBtn__text">Play audio</span>
+          </button>
+        </header>
+
+        <!-- User Statistics -->
+        <div class="grid grid--dashboard">
+          <article class="kpi glass">
+            <div class="kpi__label">Total Users</div>
+            <div class="kpi__value mono" id="totalUsers">156</div>
+            <div class="kpi__trend">
+              <span class="kpi__dot kpi__dot--up" aria-hidden="true"></span>
+              <span class="kpi__trendText">+3 this week</span>
+            </div>
+          </article>
+
+          <article class="kpi glass">
+            <div class="kpi__label">Active Now</div>
+            <div class="kpi__value mono" id="activeNow">42</div>
+            <div class="kpi__trend">
+              <span class="kpi__dot kpi__dot--mid" aria-hidden="true"></span>
+              <span class="kpi__trendText">Peak activity</span>
+            </div>
+          </article>
+
+          <article class="kpi glass">
+            <div class="kpi__label">Pending Access</div>
+            <div class="kpi__value mono" id="pendingAccess">8</div>
+            <div class="kpi__trend">
+              <span class="kpi__dot kpi__dot--down" aria-hidden="true"></span>
+              <span class="kpi__trendText">-2 today</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- User Management Actions -->
+        <div class="user-actions">
+          <button class="btn btn--primary btn--glow" type="button" id="addUserBtn" aria-label="Add new user">
+            <span class="icon" aria-hidden="true">+</span>
+            Add User
+          </button>
+          <button class="btn btn--ghost" type="button" id="importUsersBtn" aria-label="Import users">
+            <span class="icon" aria-hidden="true"></span>
+            Import Users
+          </button>
+          <button class="btn btn--ghost" type="button" id="exportUsersBtn" aria-label="Export users">
+            <span class="icon" aria-hidden="true"></span>
+            Export Users
+          </button>
+        </div>
+
+        <!-- Users Table -->
+        <article class="panel glass panel--span2" aria-label="Users table">
+          <header class="panel__header">
+            <h3 class="panel__title">System Users</h3>
+            <div class="panel__meta mono">Last updated: <time id="usersLastUpdated">11:58</time></div>
+          </header>
+
+          <!-- Filters -->
+          <div class="filters" role="group" aria-label="User filters">
+            <div class="filter-group">
+              <label class="label" for="roleFilter">Role</label>
+              <select class="select" id="roleFilter" aria-label="Filter by role">
+                <option value="all">All Roles</option>
+                <option value="admin">Administrator</option>
+                <option value="officer">Officer</option>
+                <option value="supervisor">Supervisor</option>
+                <option value="viewer">Viewer</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="label" for="statusFilter">Status</label>
+              <select class="select" id="statusFilter" aria-label="Filter by status">
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="suspended">Suspended</option>
+                <option value="pending">Pending</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="label" for="departmentFilter">Department</label>
+              <select class="select" id="departmentFilter" aria-label="Filter by department">
+                <option value="all">All Departments</option>
+                <option value="verification">Document Verification</option>
+                <option value="biometric">Biometric Capture</option>
+                <option value="background">Background Check</option>
+                <option value="printing">Passport Printing</option>
+                <option value="release">Release Management</option>
+              </select>
+            </div>
+
+            <div class="search-group">
+              <label class="sr-only" for="userSearch">Search users</label>
+              <input
+                class="input"
+                type="search"
+                id="userSearch"
+                placeholder="Search by name, email, or ID..."
+                aria-label="Search users"
+              />
+            </div>
+          </div>
+
+          <!-- Users Table -->
+          <div class="tableWrap" role="region" aria-label="Users table" tabindex="0">
+            <table class="table" id="usersTable">
+              <caption class="sr-only">System users and their roles</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Role</th>
+                  <th scope="col">Department</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Last Active</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr>
+                  <td>John Administrator</td>
+                  <td class="mono">john.admin@npats.gov</td>
+                  <td><span class="badge badge--danger">Administrator</span></td>
+                  <td>System Administration</td>
+                  <td><span class="badge badge--success">Active</span></td>
+                  <td class="mono">2 min ago</td>
+                  <td>
+                    <div class="action-buttons" role="group" aria-label="Actions">
+                      <button class="btn btn--ghost btn--small" type="button" aria-label="Edit user">Edit</button>
+                      <button class="btn btn--ghost btn--small" type="button" aria-label="View user details">View</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Jane Officer</td>
+                  <td class="mono">jane.officer@npats.gov</td>
+                  <td><span class="badge badge--info">Officer</span></td>
+                  <td>Document Verification</td>
+                  <td><span class="badge badge--success">Active</span></td>
+                  <td class="mono">15 min ago</td>
+                  <td>
+                    <div class="action-buttons" role="group" aria-label="Actions">
+                      <button class="btn btn--ghost btn--small" type="button" aria-label="Edit user">Edit</button>
+                      <button class="btn btn--ghost btn--small" type="button" aria-label="View user details">View</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Michael Supervisor</td>
+                  <td class="mono">michael.sup@npats.gov</td>
+                  <td><span class="badge badge--warning">Supervisor</span></td>
+                  <td>Biometric Capture</td>
+                  <td><span class="badge badge--success">Active</span></td>
+                  <td class="mono">1 hour ago</td>
+                  <td>
+                    <div class="action-buttons" role="group" aria-label="Actions">
+                      <button class="btn btn--ghost btn--small" type="button" aria-label="Edit user">Edit</button>
+                      <button class="btn btn--ghost btn--small" type="button" aria-label="View user details">View</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Sarah Viewer</td>
+                  <td class="mono">sarah.view@npats.gov</td>
+                  <td><span class="badge badge--muted">Viewer</span></td>
+                  <td>Background Check</td>
+                  <td><span class="badge badge--muted">Inactive</span></td>
+                  <td class="mono">3 days ago</td>
+                  <td>
+                    <div class="action-buttons" role="group" aria-label="Actions">
+                      <button class="btn btn--ghost btn--small" type="button" aria-label="Edit user">Edit</button>
+                      <button class="btn btn--ghost btn--small" type="button" aria-label="View user details">View</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <footer class="panel__footer">
+            <div class="pagination" role="navigation" aria-label="Table pagination">
+              <button class="btn btn--ghost btn--small" type="button" id="prevUserPage" aria-label="Previous page">Previous</button>
+              <span class="pagination-info">Page 1 of 8</span>
+              <button class="btn btn--ghost btn--small" type="button" id="nextUserPage" aria-label="Next page">Next</button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Role Management -->
+        <article class="panel glass" aria-label="Role management">
+          <header class="panel__header">
+            <h3 class="panel__title">Role Management</h3>
+            <div class="panel__meta mono">System permissions</div>
+          </header>
+
+          <div class="role-list" role="list">
+            <div class="role-item" role="listitem">
+              <div class="role-item__header">
+                <div class="role-item__name">Administrator</div>
+                <div class="role-item__count">3 users</div>
+              </div>
+              <div class="role-item__description muted">
+                Full system access including user management, configuration, and all application processing.
+              </div>
+              <div class="role-item__actions">
+                <button class="btn btn--ghost btn--small" type="button" aria-label="Edit administrator role">Edit Role</button>
+                <button class="btn btn--ghost btn--small" type="button" aria-label="View role permissions">View Permissions</button>
+              </div>
+            </div>
+
+            <div class="role-item" role="listitem">
+              <div class="role-item__header">
+                <div class="role-item__name">Officer</div>
+                <div class="role-item__count">89 users</div>
+              </div>
+              <div class="role-item__description muted">
+                Process applications, update stages, and manage daily operations within assigned department.
+              </div>
+              <div class="role-item__actions">
+                <button class="btn btn--ghost btn--small" type="button" aria-label="Edit officer role">Edit Role</button>
+                <button class="btn btn--ghost btn--small" type="button" aria-label="View role permissions">View Permissions</button>
+              </div>
+            </div>
+
+            <div class="role-item" role="listitem">
+              <div class="role-item__header">
+                <div class="role-item__name">Supervisor</div>
+                <div class="role-item__count">24 users</div>
+              </div>
+              <div class="role-item__description muted">
+                Oversee department operations, approve escalated cases, and manage team performance.
+              </div>
+              <div class="role-item__actions">
+                <button class="btn btn--ghost btn--small" type="button" aria-label="Edit supervisor role">Edit Role</button>
+                <button class="btn btn--ghost btn--small" type="button" aria-label="View role permissions">View Permissions</button>
+              </div>
+            </div>
+
+            <div class="role-item" role="listitem">
+              <div class="role-item__header">
+                <div class="role-item__name">Viewer</div>
+                <div class="role-item__count">40 users</div>
+              </div>
+              <div class="role-item__description muted">
+                Read-only access to dashboards, reports, and application status for monitoring purposes.
+              </div>
+              <div class="role-item__actions">
+                <button class="btn btn--ghost btn--small" type="button" aria-label="Edit viewer role">Edit Role</button>
+                <button class="btn btn--ghost btn--small" type="button" aria-label="View role permissions">View Permissions</button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="panel__footer">
+            <button class="btn btn--ghost btn--small" type="button" id="createRoleBtn" aria-label="Create new role">
+              Create New Role
+            </button>
+          </footer>
+        </article>
+
+        <!-- Activity Log -->
+        <article class="panel glass panel--span2" aria-label="User activity log">
+          <header class="panel__header">
+            <h3 class="panel__title">Recent User Activity</h3>
+            <div class="panel__meta mono">Audit trail</div>
+          </header>
+
+          <div class="activity-log" role="list">
+            <div class="log-item" role="listitem">
+              <div class="log-item__header">
+                <div class="log-item__user">John Administrator</div>
+                <div class="log-item__time mono">11:45 AM</div>
+              </div>
+              <div class="log-item__action">
+                <span class="log-item__icon log-item__icon--create" aria-hidden="true"></span>
+                Created new user account for "David Officer"
+              </div>
+              <div class="log-item__details muted">Role: Officer, Department: Document Verification</div>
+            </div>
+
+            <div class="log-item" role="listitem">
+              <div class="log-item__header">
+                <div class="log-item__user">Jane Officer</div>
+                <div class="log-item__time mono">11:30 AM</div>
+              </div>
+              <div class="log-item__action">
+                <span class="log-item__icon log-item__icon--update" aria-hidden="true"></span>
+                Updated application NPATS-20260407-A1B2C3 to "Biometric Capture" stage
+              </div>
+              <div class="log-item__details muted">Application processing completed</div>
+            </div>
+
+            <div class="log-item" role="listitem">
+              <div class="log-item__header">
+                <div class="log-item__user">Michael Supervisor</div>
+                <div class="log-item__time mono">11:15 AM</div>
+              </div>
+              <div class="log-item__action">
+                <span class="log-item__icon log-item__icon--login" aria-hidden="true"></span>
+                Logged in from IP 192.168.1.105
+              </div>
+              <div class="log-item__details muted">Session started</div>
+            </div>
+
+            <div class="log-item" role="listitem">
+              <div class="log-item__header">
+                <div class="log-item__user">System</div>
+                <div class="log-item__time mono">11:00 AM</div>
+              </div>
+              <div class="log-item__action">
+                <span class="log-item__icon log-item__icon--system" aria-hidden="true"></span>
+                Scheduled backup completed successfully
+              </div>
+              <div class="log-item__details muted">Database backup: 2.3GB</div>
+            </div>
+          </div>
+
+          <footer class="panel__footer">
+            <button class="btn btn--ghost btn--small" type="button" id="viewAllActivity" aria-label="View all activity">
+              View All Activity
+            </button>
+            <button class="btn btn--ghost btn--small" type="button" id="exportActivity" aria-label="Export activity log">
+              Export Log
+            </button>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       FOOTER
+       ========================= -->
+  <footer class="footer" aria-label="Footer">
+    <div class="container footer__container glass">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__logo" aria-hidden="true">NPATS</div>
+          <p class="footer__text muted">
+            Secure user management and role-based access control
+          </p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer links">
+          <a class="footer__link" href="index.html">Home</a>
+          <a class="footer__link" href="#privacy">Privacy</a>
+          <a class="footer__link" href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="muted">© <span id="year">2026</span> NPATS. All rights reserved.</span>
+        <a class="footer__link muted" href="index.html#top">Back to home</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js" defer></script>
+  <script src="js/users.js" defer></script>
+</body>
+</html>
